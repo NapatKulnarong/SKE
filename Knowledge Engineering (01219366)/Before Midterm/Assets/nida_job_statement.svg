@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="430">
+  <title>Nida: flat facts vs nested job statements</title>
+  <desc>Nationality and Gender hang on Nida with wdt. Each job is a statement blob reached by p:JobName. The title is ps:JobName. JobPlace and Salary are pq extras on that blob, not on Nida.</desc>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#444444" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#222222" font-family="sans-serif">JobPlace and Salary belong to the job-statement, not to Nida</text>
+
+  <rect x="360" y="48" width="200" height="52" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="460" y="70" text-anchor="middle" font-size="12" fill="#185FA5" font-family="sans-serif">wd: person</text>
+  <text x="460" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0C447C" font-family="sans-serif">Nida_Somsuk</text>
+
+  <line x1="360" y1="88" x2="200" y2="150" stroke="#185FA5" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="250" y="112" font-size="11" font-weight="600" fill="#185FA5" font-family="sans-serif">wdt:Nationality</text>
+
+  <line x1="360" y1="92" x2="200" y2="230" stroke="#185FA5" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="248" y="198" font-size="11" font-weight="600" fill="#185FA5" font-family="sans-serif">wdt:Gender</text>
+
+  <rect x="48" y="132" width="152" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="124" y="150" text-anchor="middle" font-size="11" fill="#0F6E56" font-family="sans-serif">wd: value</text>
+  <text x="124" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#085041" font-family="sans-serif">Thai</text>
+
+  <rect x="48" y="214" width="152" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="124" y="232" text-anchor="middle" font-size="11" fill="#0F6E56" font-family="sans-serif">wd: value</text>
+  <text x="124" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#085041" font-family="sans-serif">female</text>
+
+  <text x="124" y="292" text-anchor="middle" font-size="11" fill="#667085" font-family="sans-serif">one cell, one value - no extras</text>
+
+  <line x1="560" y1="74" x2="668" y2="150" stroke="#854F0B" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="590" y="100" font-size="11" font-weight="700" fill="#854F0B" font-family="sans-serif">p:JobName</text>
+
+  <line x1="560" y1="88" x2="668" y2="292" stroke="#854F0B" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="578" y="230" font-size="11" font-weight="700" fill="#854F0B" font-family="sans-serif">p:JobName</text>
+
+  <rect x="668" y="118" width="236" height="128" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="786" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#854F0B" font-family="sans-serif">?st  -  statement blob</text>
+  <text x="786" y="154" text-anchor="middle" font-size="10" fill="#854F0B" font-family="sans-serif">not the job title</text>
+
+  <rect x="684" y="164" width="204" height="22" rx="5" fill="#EEEBFE" stroke="#534AB7"/>
+  <text x="786" y="179" text-anchor="middle" font-size="11" fill="#3C3489" font-family="sans-serif">ps:JobName   Professor</text>
+
+  <rect x="684" y="190" width="204" height="22" rx="5" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="786" y="205" text-anchor="middle" font-size="11" fill="#712B13" font-family="sans-serif">pq:JobPlace   Kasetsart_U</text>
+
+  <rect x="684" y="216" width="204" height="22" rx="5" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="786" y="231" text-anchor="middle" font-size="11" fill="#712B13" font-family="sans-serif">pq:Salary   50,000</text>
+
+  <rect x="668" y="262" width="236" height="128" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="786" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#854F0B" font-family="sans-serif">?st  -  second blob</text>
+  <text x="786" y="298" text-anchor="middle" font-size="10" fill="#854F0B" font-family="sans-serif">a second job, own extras</text>
+
+  <rect x="684" y="308" width="204" height="22" rx="5" fill="#EEEBFE" stroke="#534AB7"/>
+  <text x="786" y="323" text-anchor="middle" font-size="11" fill="#3C3489" font-family="sans-serif">ps:JobName   Director</text>
+
+  <rect x="684" y="334" width="204" height="22" rx="5" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="786" y="349" text-anchor="middle" font-size="11" fill="#712B13" font-family="sans-serif">pq:JobPlace   OSC</text>
+
+  <rect x="684" y="360" width="204" height="22" rx="5" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="786" y="375" text-anchor="middle" font-size="11" fill="#712B13" font-family="sans-serif">pq:Salary   35,000</text>
+
+  <rect x="48" y="330" width="280" height="80" rx="8" fill="#F8FAFC" stroke="#D0D5DD"/>
+  <text x="64" y="352" font-size="12" font-weight="700" fill="#334155" font-family="sans-serif">Read the colours</text>
+  <text x="64" y="372" font-size="11" fill="#185FA5" font-family="sans-serif">blue / teal = Nida own facts (wdt:)</text>
+  <text x="64" y="388" font-size="11" fill="#3C3489" font-family="sans-serif">purple = the title (ps:JobName)</text>
+  <text x="64" y="404" font-size="11" fill="#993C1D" font-family="sans-serif">coral = extras on that title (pq:)</text>
+</svg>

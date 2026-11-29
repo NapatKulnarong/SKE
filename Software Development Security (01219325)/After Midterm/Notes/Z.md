@@ -1,0 +1,2 @@
+- What should be DI or not
+- 

@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#444441" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="610" fill="#ffffff"/>
+
+  <text x="500" y="32" text-anchor="middle" font-size="21" font-weight="600" fill="#2C2C2A">Where errors get caught</text>
+  <text x="500" y="54" text-anchor="middle" font-size="13" fill="#5F5E5A">Think of your app as a building: a front gate, an office floor, and a complaint desk</text>
+
+  <!-- Zones -->
+  <rect x="140" y="80" width="210" height="140" rx="12" fill="#FEF9F1" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="245" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#633806">FRONT GATE: filters</text>
+  <rect x="366" y="80" width="614" height="140" rx="12" fill="#F3F8FD" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="673" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C447C">OFFICE FLOOR: Spring MVC. @ControllerAdvice watches here.</text>
+
+  <!-- Pipeline boxes -->
+  <rect x="20" y="124" width="100" height="70" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+  <text x="70" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">Client</text>
+  <text x="70" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#5F5E5A">visitor</text>
+
+  <rect x="160" y="124" width="160" height="70" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="240" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#633806">JwtAuthFilter</text>
+  <text x="240" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#854F0B">guard at the gate</text>
+
+  <rect x="386" y="124" width="120" height="70" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="446" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#0C447C">DispatcherServlet</text>
+  <text x="446" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#185FA5">reception</text>
+
+  <rect x="526" y="124" width="100" height="70" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="576" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">Controller</text>
+  <text x="576" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#185FA5">desk clerk</text>
+
+  <rect x="646" y="124" width="100" height="70" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="696" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">Service</text>
+  <text x="696" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#185FA5">back office</text>
+
+  <rect x="766" y="124" width="100" height="70" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="816" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">Repository</text>
+  <text x="816" y="172" text-anchor="middle" font-size="11" font-style="italic" fill="#185FA5">archive clerk</text>
+
+  <path d="M886 136 a40 8 0 0 1 80 0 v50 a40 8 0 0 1 -80 0 z" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+  <path d="M886 136 a40 8 0 0 0 80 0" fill="none" stroke="#888780" stroke-width="1.5"/>
+  <text x="926" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">Database</text>
+  <text x="926" y="180" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5F5E5A">filing cabinet</text>
+
+  <!-- Forward arrows -->
+  <line x1="122" y1="159" x2="158" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="322" y1="159" x2="382" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="508" y1="159" x2="524" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="628" y1="159" x2="644" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="748" y1="159" x2="764" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="868" y1="159" x2="884" y2="159" stroke="#444441" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- Exceptions from the office floor go to the complaint desk -->
+  <line x1="576" y1="196" x2="576" y2="326" stroke="#A32D2D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <line x1="696" y1="196" x2="696" y2="326" stroke="#A32D2D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <line x1="816" y1="196" x2="816" y2="326" stroke="#A32D2D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="832" y="262" font-size="11" font-weight="600" fill="#A32D2D">exception thrown</text>
+  <text x="832" y="277" font-size="11" fill="#A32D2D">on the office floor</text>
+
+  <!-- Gate -> messenger -->
+  <line x1="240" y1="196" x2="240" y2="326" stroke="#0F6E56" stroke-width="2" marker-end="url(#g)"/>
+  <text x="252" y="256" font-size="11" font-weight="600" fill="#085041">catch it and</text>
+  <text x="252" y="271" font-size="11" font-weight="600" fill="#085041">hand it over</text>
+
+  <!-- Messenger -->
+  <rect x="150" y="330" width="190" height="64" rx="10" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.8"/>
+  <text x="245" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">HandlerExceptionResolver</text>
+  <text x="245" y="374" text-anchor="middle" font-size="11" font-style="italic" fill="#534AB7">the messenger</text>
+
+  <!-- Messenger -> desk -->
+  <text x="420" y="351" text-anchor="middle" font-size="10" font-family="Menlo, Consolas, monospace" fill="#085041">resolveException()</text>
+  <line x1="342" y1="362" x2="496" y2="362" stroke="#0F6E56" stroke-width="2" marker-end="url(#g)"/>
+
+  <!-- Complaint desk -->
+  <rect x="500" y="330" width="480" height="76" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+  <text x="740" y="354" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">GlobalExceptionHandler</text>
+  <text x="740" y="373" text-anchor="middle" font-size="11.5" fill="#085041">@ControllerAdvice = the complaint desk</text>
+  <text x="740" y="393" text-anchor="middle" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#085041">400 bad input · 404 not found · 401 bad login or token</text>
+
+  <!-- Result -->
+  <line x1="740" y1="408" x2="740" y2="432" stroke="#0F6E56" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="500" y="436" width="480" height="44" rx="10" fill="#ffffff" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="740" y="463" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Client gets a clean status code and a safe message</text>
+  <path d="M498 458 H70 V198" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#g)"/>
+  <text x="290" y="450" text-anchor="middle" font-size="11" fill="#085041">response goes back to the visitor</text>
+
+  <!-- Bottom key boxes -->
+  <rect x="20" y="508" width="470" height="84" rx="12" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+  <text x="36" y="532" font-size="12.5" font-weight="600" fill="#791F1F">Problem at the gate</text>
+  <text x="36" y="552" font-size="11.5" fill="#791F1F">JwtAuthFilter runs before Spring MVC, so the complaint desk</text>
+  <text x="36" y="570" font-size="11.5" fill="#791F1F">never hears about an error thrown there.</text>
+
+  <rect x="510" y="508" width="470" height="84" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="526" y="532" font-size="12.5" font-weight="600" fill="#085041">Fix: send the messenger</text>
+  <text x="526" y="552" font-size="11.5" fill="#085041">The filter catches the error and hands it to the resolver:</text>
+  <text x="526" y="572" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#085041">resolver.resolveException(request, response, null, e);</text>
+  <text x="526" y="586" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#085041">return;  // gate is done, stop the request</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYjExNjYwNS03NmMxLTQyODktYjgyOC1kZDBiYjQyMjNjYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKeaS3KSCb8mqn7rfoq1hgYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZWY3ZmFkMC04NjY2LTQ2ZjgtYjQ4NS00OTIxYzIzNDdhM2RscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo856hg/tayKbyDxX6c5tCPAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg4/CPATal2a8/7s6MGh3qSDgH6vezcNQAhx3fzlQvP3ukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEaDJuXft8n4Io5WOvtsyOUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINDZfAClmPZa6rT6oUp03YQ2QRoPnIfSwNSFeA6H6v8YZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSKzZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRiMTE2NjA1LTc2YzEtNDI4OS1iODI4LWRkMGJiNDIyM2NiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM1YzBiMDE5LTJmOGUtNDU4Ni05M2Q3LWRiOGM3YmU1ZjZhMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDj8I8BNqXZrz/uzowaHepIOAfq97Nw1ACHHd/OVC8/e6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggs4LeFTklWgv75+U+U2T0yN7dgy4igmWI1e2cqHQqBHSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggKyR3Kst/+tzd6t7PbllFlpkpq+9wi/uApcsXDktgmSx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLZU9EYQ1KcgALa3vSbHglw+8d4yeT4u7SoIVFwyMlalQomo/eO+opPaUSC5nsUmLng9o2QWjGZBTh+jOx16EYI=</c2pa:manifest></metadata></svg>
