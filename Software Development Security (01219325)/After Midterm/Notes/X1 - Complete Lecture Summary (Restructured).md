@@ -1,8 +1,14 @@
+> [!important] Final exam scope (closed book)
+> **In scope:** Lectures **9–14** (9.1, 9.2 concepts, 10, 11, 12.1–12.3, 13, 14.1, 14.2).  
+> **Out of scope:** **Java Spring Boot** / L8 DI–Spring wiring / Spring annotation drills (`@Bean`, `@Component`, Boot starters, …).  
+> Keep **security ideas** from L9 (password hashing, JWT, DTO, AuthN/AuthZ filter *concepts*) — skip framework setup code.  
+> Threat vocabulary bonus: [[X2 - Common Vulnerabilities and Threats|X2]].
+
 > [!abstract] How this is organized
 > **Not by lecture.** Topics cross-cut: cookies ↔ CORS ↔ CSRF ↔ SameSite; TLS ↔ certificates ↔ OAuth JWTs; SAST/SCA/DAST ↔ every defense you claim. Each idea is stated **once, where the decision is made**, tagged with its source lectures.
-> **Order follows a request's journey:** assemble the app → authenticate the API caller → authorize + validate → protect data at rest → secure the channel → delegated identity (OAuth/OIDC) → keep the session → control what other origins may read → harden the browser → prove it.
+> **Order follows a request's journey:** authenticate the API caller → authorize + validate → protect data at rest → secure the channel → delegated identity (OAuth/OIDC) → keep the session → control what other origins may read → harden the browser → prove it.
 >
-> **Coverage:** Lectures **8, 9.1, 9.2, 10, 11, 12.1, 12.2, 12.3, 13, 14.1, 14.2** (+ Labs 2–4, 7 where they teach the same ideas).
+> **Exam coverage:** Lectures **9.1–14.2** (see callout above). §§1–3 and Spring-only wiring are kept below as **optional background** only.
 >
 > Style matches [[X1 - Midterm Complete Lecture Summary (Restructured)]]. Cross-links to midterm crypto/PKI (**X1 §17**) and verification (**X1 §18**) instead of re-teaching them.
 
@@ -19,14 +25,12 @@
 - **[[#0. The One Diagram|UNIT 0 — THE SPINE]]**
   - **[[#0. The One Diagram|§0 — One Diagram]]** — a request through the layers
   - 🔑 Three laws of this half
-- **[[#UNIT I — HOW THE APP IS ASSEMBLED — _from L8_|UNIT I — HOW THE APP IS ASSEMBLED]]** — _L8_
-  - **[[#1. Dependency Injection & IoC — _L8.1_|§1 — Dependency Injection & IoC]]**
-  - **[[#2. Spring — framework does DI for you — _L8.2–8.3_|§2 — Spring: beans, container, wiring styles]]**
-  - **[[#3. Clean / onion architecture — _L8 slide 21_|§3 — Clean / onion architecture]]** (where AuthZ / validation / encryption sit)
-- **[[#UNIT II — AUTHENTICATE YOUR API — _from L9.1–9.2_|UNIT II — AUTHENTICATE YOUR API]]** — _L9.1–9.2_
+- **[[#UNIT I — HOW THE APP IS ASSEMBLED — _from L8_|UNIT I — ASSEMBLED (L8)]]** — ⛔ **not on final**
+  - §1–§3 DI / Spring / onion — skip for exam
+- **[[#UNIT II — AUTHENTICATE YOUR API — _from L9.1–9.2_|UNIT II — AUTHENTICATE YOUR API]]** — _L9.1–9.2_ ✅
   - **[[#4. Password storage — hash, salt, work factor — _L9.1_|§4 — Password storage]]** (hash, salt, work factor, Argon2id)
   - **[[#5. JWT, secrets, UUID, DTO — _L9.1_|§5 — JWT, env secrets, UUID, DTO]]**
-  - **[[#6. Spring Security wiring — _L9.2_|§6 — Spring Security]]** (filters, JWT API config, mono vs micro)
+  - **[[#6. Spring Security wiring — _L9.2_|§6 — Auth filter / JWT API concepts]]** (ideas ✅ · Spring Boot code ⛔)
 - **[[#UNIT III — AUTHORIZE, VALIDATE, FAIL SAFE — _from L10_|UNIT III — AUTHORIZE, VALIDATE, FAIL SAFE]]** — _L10_
   - **[[#7. AuthN vs AuthZ & access-control models — _L10_|§7 — AuthN vs AuthZ & access-control models]]**
   - **[[#8. Validation, errors, status codes — _L10_|§8 — Validation, errors, HTTP status codes]]**
@@ -84,6 +88,9 @@ Explicit "does not replace" lines from the decks:
 ---
 
 # UNIT I — HOW THE APP IS ASSEMBLED — _from L8_
+
+> [!warning] ⛔ Out of final exam scope
+> Prof: **no Java Spring Boot** questions; content is **L9–14**. Skip §§1–3 when revising for the closed-book final. Kept here only as lab/background context.
 
 _You cannot secure what you cannot wire. DI is how security-critical services become swappable and testable._
 
@@ -272,29 +279,37 @@ _First-party AuthN: prove who is calling **your** API. OAuth/OIDC (Unit VI) is d
 
 **ASVS V11.4:** no MD5 for crypto; store passwords with an approved **computationally intensive KDF**.
 
-| | Store | Login |
-| --- | --- | --- |
+|      | Store                       | Login                                |
+| ---- | --------------------------- | ------------------------------------ |
 | Rule | Hash only — never plaintext | Compare `hash(input)` to stored hash |
 
-| Function        | Exam note                                                      |
-| --------------- | -------------------------------------------------------------- |
-| **MD5 / SHA-1** | Collisions — **do not** use for passwords                      |
-| **PBKDF2**      | Salt + many HMAC iterations (key stretching)                   |
-| **bcrypt**      | Salt + tunable **cost**; form `$2a$10$salt…hash…`              |
-| **scrypt**      | Memory-hard                                                    |
-| **Argon2id**    | OWASP **#1**; lab uses `Argon2PasswordEncoder` → `$argon2id$…` |
+| Function | What it is | OK for **password storage**? | Why (exam) | What you see stored |
+| --- | --- | --- | --- | --- |
+| **MD5 / SHA-1** | Fast general-purpose hashes | ==🔴**No**== | Too fast + **collisions** → cheap cracking / rainbow tables | (don’t) |
+| **SHA-256** (alone) | Fast crypto hash | ==🔴**No**== (as sole password hash) | Still too fast without stretching — use a **KDF** | (don’t alone) |
+| **PBKDF2** | Password **KDF** | ==🟢Yes== | **Salt** + many **HMAC** rounds = **key stretching** (slow on purpose) | salt + iterations + hash |
+| **bcrypt** | Password **KDF** | ==🟢Yes== | Built-in **salt** + tunable **cost** (work factor) | `$2a$10$salt…hash…` (`10` = cost) |
+| **scrypt** | Password **KDF** | ==🟢Yes== | **Memory-hard** → harder for GPU/ASIC farms | params + salt + hash |
+| **Argon2id** | Password **KDF** | ==🟢Yes — prefer== | OWASP **#1**; winner of PHC; lab: `$argon2id$…` | `$argon2id$…` |
 
-**Salt** = random extra input → same password ≠ same hash; breaks rainbow tables. Store salt with the hash; login reloads salt then rehashes.
+🔑 **One rule:** passwords need a **slow, salted KDF** (PBKDF2 / bcrypt / scrypt / Argon2id) — **not** a bare fast hash (MD5 / SHA-1 / plain SHA-256).
+
+>**HMAC = Hash-based Message Authentication Code**
+>Hash(message + secret key) so the receiver can check integrity and that it came from someone who knows the key (not a plain hash anyone can recompute). Used in AE / TLS-style integrity; AEAD often replaces “encrypt-then-HMAC” with one combined mode (e.g. AES-GCM).
+
+>**Salt** = random extra input → same password ≠ same hash; breaks rainbow tables. Store salt with the hash; login reloads salt then rehashes.
+
+> **Tunable cost** (bcrypt work factor) = how **slow** one hash is on purpose. Raise it as hardware gets faster. In `$2a$10$…`, **`10`** is the cost.
 
 ---
 
 ## 5. JWT, secrets, UUID, DTO — _L9.1_
 
-### Tokens / JWT
+### :LiCoins: Tokens / JWT
 
 Stateless APIs: login once → get a **token** → later calls send the token (not the password again).
 
-**JWT** — JSON Web Token (RFC 7519). One string with **three parts** joined by `.`:
+>**JWT** — JSON Web Token (RFC 7519). One string with **three parts** joined by `.`:
 
 ```text
 header.payload.signature
@@ -311,8 +326,6 @@ signature = dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
             (HMAC-SHA256 of header.payload with the server secret)
 ```
 
-*(Teaching example — paste the top line into [jwt.io](https://jwt.io) to decode. Signature here is illustrative.)*
-
 | Part          | What it holds                                                  | Secret?                                   |
 | ------------- | -------------------------------------------------------------- | ----------------------------------------- |
 | **Header**    | Metadata (e.g. algorithm `HS256`)                              | No — Base64url, anyone can decode         |
@@ -320,37 +333,51 @@ signature = dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 | **Signature** | Proof the header+payload were not changed                      | Made with the server’s **secret**         |
 
 How the signature works (lab / HS256):
-
 1. Take `base64(header) + "." + base64(payload)`
 2. Run **HMAC-SHA256** on that string with the **secret**
 3. That output is the third part
 
+>**HMAC-SHA256** **= Hash-based Message Authentication Code using SHA-256.**
+>It hashes a message with a secret key, so the receiver can check:
+>**Integrity**: not altered, **Authenticity**: key holder made it
+
+>**JWT (HS256)**: `HMAC-SHA256(base64(header) + "." + base64(payload), secret)` → the signature. Secret should be at least 256 bits.
+
 Server later recomputes step 2–3. If anything in header/payload was edited, the signature **won’t match** → **tampering detected**. It does **not** hide the payload.
+
+**What the payload contains?**
 
 | Claim     | Full name  | Meaning                                                                   |
 | --------- | ---------- | ------------------------------------------------------------------------- |
-| **`sub`** | Subject    | Who the token is about — usually the **username** (or user id)            |
+| **`sub`** | Subject    | Who the token is about; **username** (or user id)                         |
 | **`iat`** | Issued at  | When the token was created (timestamp)                                    |
 | **`exp`** | Expiration | When the token **stops being valid** — after this, server returns **401** |
-
-⚠️ Never put passwords or other secrets in the payload. Anyone who has the token can read the claims (e.g. at jwt.io).
+>⚠️ Never put passwords or other secrets in the payload. 
 
 Same lecture (9.1) also hardens the API around AuthN. Three extra controls:
 
-### Environment variable
-
+### :LiEarth: Environment variable
 - JWT signing needs a **secret**.
 - Put it in `.env` (git-ignored), e.g. `jwt.secret=${JWT_SECRET}`
 - HS256: secret ≥ **256 bits** → e.g. `openssl rand -hex 32`
 
-### UUID — safer **ids in URLs**
+```properties
+# application.properties
+jwt.secret=${JWT_SECRET}
+jwt.expiration=3600000
 
-After login, clients call resources like `/restaurants/{id}`. Sequential ids (`1`, `2`, `3`) are easy to guess (**IDOR** — Insecure Direct Object Reference: open someone else’s object by changing the id).
+# .env (git-ignored)
+JWT_SECRET=a34ece4e6bf181fdedf4c545bc7c138ad2d96ac39781f87a166a038c34893068
+```
 
-- Use a **UUID** (128-bit) instead → hard to guess the next id
-- UUID only hides the id — it does **not** check permission
+### :LiLink: UUID — safer **ids in URLs**
 
-### DTO (**Data Transfer Object**) — limit what signup / APIs **accept** (mass assignment)
+- After login, clients call resources like `/restaurants/{id}`. 
+- Sequential ids (`1`, `2`, `3`) are easy to guess (**IDOR** — Insecure Direct Object Reference: open someone else’s object by changing the id).
+- **Solution**: Use a **UUID** (128-bit) instead → hard to guess the next id
+- **Note**: UUID only hides the id, it does **not** check permission
+
+### :LiNetwork: DTO (**Data Transfer Object**) — limit what signup / APIs **accept** (mass assignment)
 
 AuthN alone does not stop a client from sending extra fields. Binding the request straight to the **entity** lets them set `role`, `id`, …
 
@@ -358,48 +385,40 @@ AuthN alone does not stop a client from sending extra fields. Binding the reques
 - Service copies those fields into the entity
 - Signup DTO has **no `role`** → server sets `ROLE_USER` → client cannot self-promote to admin
 
-| Without DTO | With DTO |
-| --- | --- |
-| Client can set `id`, `role`, … | Extra fields ignored |
-| Privilege elevation risk | Server controls `role` |
+| :LiBadgeX: Without DTO         | :LiBadgeCheck: With DTO |
+| ------------------------------ | ----------------------- |
+| Client can set `id`, `role`, … | Extra fields ignored    |
+| Privilege elevation risk       | Server controls `role`  |
 
 ---
 
-## 6. Spring Security wiring — _L9.2_
+## 6. Auth filter / JWT API concepts — _L9.2_
 
-Framework for AuthN/AuthZ (+ **CSRF** — Cross-Site Request Forgery, headers, session, CORS). **Secure by default:** starter locks every endpoint until you configure.
+> [!warning] ⛔ Spring Boot / annotation wiring out of exam
+> Know the **security behavior** below. Do **not** grind `@Bean` / Boot starter / filter-chain Java config for the final.
 
-| Piece | Role |
-| --- | --- |
-| **Filter chain** | Runs before controllers |
-| **AuthenticationManager** | Picks a provider |
-| **AuthenticationProvider** | Checks credentials |
-| **UserDetailsService** | Load user from DB |
-| **Principal** | Current authenticated user |
-| **Role / authority** | e.g. `ROLE_USER` |
+**Ideas that stay in scope**
 
-### Lab JWT `SecurityFilterChain`
-
-| Setting                                   | Why                                  |
-| ----------------------------------------- | ------------------------------------ |
-| **CSRF** off (Cross-Site Request Forgery) | Token in header, not a cookie        |
-| `STATELESS`                               | No server session                    |
-| `/api/auth/**` public                     | Signup/login open                    |
-| Else `authenticated()`                    | Need a principal                     |
-| **401** entry point                       | Not an HTML login redirect           |
-| Argon2id `PasswordEncoder`                | Hash / verify passwords              |
-| `JwtAuthFilter` first                     | Validate Bearer before other filters |
-
-`JwtAuthFilter`: read Bearer → check sig/exp → set `SecurityContextHolder`.
+| Idea                                                              | Why it matters                                                                                                           |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| :LiFilter: **Filter / gate before controllers**                   | AuthN runs before business logic                                                                                         |
+| :LiPersonStanding: **Principal**                                  | The authenticated identity (e.g. Jenny) set after AuthN succeeds — **“who is this request?”**                            |
+| :LiBadgeCheck: **Role / authority**                               | Feeds AuthZ (L10)                                                                                                        |
+| :LiMonitorOff: **CSRF off when Bearer header (not cookie)**       | Browser auto-sends cookies → evil.com can trigger CSRF. JS must set `Authorization` → evil.com can’t forge it cross-site |
+| :LiActivitySquare: **Stateless JWT API**                          | No server session store — each request proves itself with the token (easy to scale; no sticky sessions)                  |
+| :LiLogIn: **Public login/signup; everything else authenticated**  | Only `/login` + `/signup` open; all other routes need a valid principal (deny by default)                                |
+| :LiFileWarning: **Unauthenticated API → 401 JSON**                | Missing/invalid token → `401`, not a browser redirect to an HTML login page                                              |
+| :LiVerified: **Validate Bearer (sig/exp) before trusting claims** | Tamper / expiry                                                                                                          |
+>**CSRF = Cross-Site Request Forgery**
 
 ### Who makes the JWT vs who trusts it?
 
-**Monolith (lab)** — one app does both:
+:LiShieldUser: **Monolith (lab)** — one app does both:
 
 1. Login hits the Restaurant API → that API **creates** the JWT
 2. Later requests hit the **same** API → it **checks** the JWT
 
-**Microservice** — login is a separate service:
+:LiShieldUser: **Microservice** — login is a separate service:
 
 1. Login hits an **auth service** (yours, or Auth0 / Cognito / Firebase) → **creates** the JWT
 2. Business APIs (orders, restaurants, …) only **check** the JWT — they do not run login
@@ -412,7 +431,7 @@ Framework for AuthN/AuthZ (+ **CSRF** — Cross-Site Request Forgery, headers, s
 ---
 
 # UNIT III — AUTHORIZE, VALIDATE, FAIL SAFE — _from L10_
-![[authz_validation_response.svg|624]]
+![[authz_validation_response.svg|700]]
 ## 7. AuthN vs AuthZ & access-control models — _L10_
 
 | | **Authentication** | **Authorization** |
@@ -420,15 +439,22 @@ Framework for AuthN/AuthZ (+ **CSRF** — Cross-Site Request Forgery, headers, s
 | Question | Who are you? | Are you allowed this resource/action? |
 
 **OWASP A01 Broken Access Control** 
-![[10/owasp_a01_actions.svg|627]]
+![[10/owasp_a01_actions.svg|700]]
 
 >**IDOR** = **Insecure Direct Object Reference** 
 >change an id in the URL/body (e.g. `/restaurants/1` → `/restaurants/2`) and reach an object you’re not allowed to see.
 
->**ACL** = **Access Control List** — a list of “who may do what to which resource.”  
->AuthZ answers that question; an ACL is one way to **store** the answers (e.g. Spring Security rules, file share permissions).
+**What stops IDOR?** AuthZ checks that **this principal** may access **this** object. UUID only makes ids harder to guess — it is not a permission check (`UUID ≠ AuthZ`).
+
+| Control                              | Role                |
+| ------------------------------------ | ------------------- |
+| UUID (Universally Unique Identifier) | Harder enumeration  |
+| AuthZ                                | Actual IDOR defense |
 
 ### Access-control models
+
+>**ACL** = **Access Control List** — a list of “who may do what to which resource.”  
+>AuthZ answers that question; an ACL is one way to **store** the answers (e.g. Spring Security rules, file share permissions).
 
 ![[10/access_control_models.svg|917]]
 
@@ -443,28 +469,38 @@ Framework for AuthN/AuthZ (+ **CSRF** — Cross-Site Request Forgery, headers, s
 
 ## 8. Validation, errors, status codes — _L10_
 
-### Input validation (OWASP Injection / ASVS V2.2)
+### :LiFormInput: Input validation (OWASP Injection / ASVS V2.2)
 
-Validate **all external input** with **positive** (allow-list) rules on a **trusted server** layer — client checks are UX only. Does **not** replace parameterization/encoding.
+- Validate **all** external input on the **server** (client checks = UX only)
+- Prefer **positive / allow-list** rules (type, length, format)
+- Lab: `@Valid` + DTO (`@NotBlank`, `@Size`, `@Min`/`@Max`, `@Pattern`) → **400**
 
-Lab: `@Valid` + DTO annotations (`@NotBlank`, `@Size`, `@Min`/`@Max`, `@Pattern`) → **400** via `@ControllerAdvice`.
+**Comparison**:
 
-### Error handling (OWASP Misconfiguration / ASVS V16.5)
+| Control | Job |
+| --- | --- |
+| **Input validation** | Reject bad shape before use |
+| **Parameterized query** | Stop SQLi (bind values — not concat) |
+| **Encoding / escaping** | Stop XSS / injection in output context |
+
+>⚠️ Validation does **not** replace parameterization or encoding — use them together.
+
+### :LiAlertCircle: Error handling (OWASP Misconfiguration / ASVS V16.5)
 
 - Generic messages to the client — no stack traces, keys, or tokens
 - Fail **closed** (do not continue after a security/validation failure)
 - Last-resort handler: log details server-side, keep the process up
-- Login: same message for bad user and bad password (no user enumeration)
+- **Login**: same message for bad user and bad password (no user enumeration)
 
-### Status codes
+### :LiMessageCircleCode: Status codes
 
-| Code | Meaning |
-| --- | --- |
+| Code    | Meaning                                         |
+| ------- | ----------------------------------------------- |
 | **401** | Not authenticated (no/bad token or credentials) |
-| **403** | Authenticated but **not allowed** |
-| **400** | Bad input / validation |
-| **404** | Missing resource |
-| **500** | Unexpected — keep message generic |
+| **403** | Authenticated but **not allowed**               |
+| **400** | Bad input / validation                          |
+| **404** | Missing resource                                |
+| **500** | Unexpected — keep message generic               |
 
 ⚠️ **401 ≠ 403.** CORS ≠ AuthZ (browser origin vs user permission).
 
@@ -476,15 +512,20 @@ _TLS protects the wire. This protects stored bytes. Neither replaces AuthZ._
 
 ## 9. Database encryption — TDE vs column — _L11_
 
-| Where | Threat | Control |
-| --- | --- | --- |
-| **In transit** | Eavesdrop / MITM | TLS (Unit V) |
-| **At rest** | Stolen disk / DB file / backup | DB encryption |
+| Where          | Threat                         | Control       |
+| -------------- | ------------------------------ | ------------- |
+| **In transit** | Eavesdrop / MITM               | TLS (Unit V)  |
+| **At rest**    | Stolen disk / DB file / backup | DB encryption |
 
-Keys: prefer **vault/KMS**; don't store key with the data; **split knowledge** for highly sensitive keys. Lab: `db.secret` / `DB_SECRET` in `.env`.
+>**Keys**: prefer **vault/KMS**; don't store key with the data; **split knowledge** for highly sensitive keys. Lab: `db.secret` / `DB_SECRET` in `.env`.
 
->**TDE** = **Transparent Data Encryption**
->the **DBMS** encrypts database **files on disk**. Apps usually need no code change (“transparent”). Stops someone who steals the file/disk/backup. Does **not** hide data from anyone who can query through the DBMS (it decrypts for them).
+>**Eavesdrop** = secretly listen in on traffic (read data on the wire without the parties knowing).
+
+### **TDE** = **Transparent Data Encryption**
+
+- The **DBMS** encrypts database **files on disk**. Apps usually need no code change (“transparent”). 
+- Stops someone who steals the file/disk/backup. 
+- Does **not** hide data from anyone who can query through the DBMS (it decrypts for them).
 
 |              | **TDE / file-level**           | **Column-level**                  |
 | ------------ | ------------------------------ | --------------------------------- |
@@ -493,7 +534,7 @@ Keys: prefer **vault/KMS**; don't store key with the data; **split knowledge** f
 | App code     | Config only                    | `@Convert` / encryptor            |
 | Search/sort  | Normal                         | Hard on ciphertext                |
 
-### TDE examples (Lab 7 / Lec 11)
+### TDE Examples (Lab 7 / Lec 11)
 
 **H2 file cipher** — encrypt the DB **file**; app code unchanged:
 
@@ -595,8 +636,10 @@ Without integrity, **bit-flipping** changes ciphertext bits so plaintext meaning
 
 ![[14.2/tls_bit_flipping_attack.png|616]]
 
-**Solution 1 — AE with hash-based MAC** (**Message Authentication Code** 
-— *not* Mandatory Access Control): send a MAC with the encrypted data.
+>**AE = Authenticated Encryption** — encrypt and protect integrity (usually encrypt + MAC), so ciphertext can’t be secretly flipped.
+
+**Solution 1 — AE with hash-based MAC** (**Message Authentication Code**) 
+— *not* Mandatory Access Control: send a MAC with the encrypted data.
 
 ![[14.2/authenticated_encryption_with_mac.svg|623]]
 
@@ -644,7 +687,10 @@ Without integrity, **bit-flipping** changes ciphertext bits so plaintext meaning
 | **Digital certificate** | "**Endorsed copy of a public key**" |
 | **CA** | Trusted party that **signs** certificates |
 
-Analogy: certificate ↔ passport, CA ↔ passport authority. Provides **authentication** + **integrity** of signed docs.
+**Analogy**: certificate ↔ passport, CA ↔ passport authority. Provides **authentication** + **integrity** of signed docs.
+    
+>**PKI = Public Key Infrastructure**
+>System that issues and manages certificates so you can trust someone’s public key (CA → cert → browser check).
 
 ### Signing (CSR)
 
@@ -741,7 +787,7 @@ Implicit: no client secret; access token via **front channel** → token exposur
  
  **Simpler diagram**
  
-![[14.1/pkce_flow_lock_and_key.svg|530]]
+![[14.1/pkce_flow_lock_and_key.svg|700]]
 
 | Element | Meaning |
 | --- | --- |
@@ -1012,7 +1058,7 @@ Good test data: **referential integrity**, statistical quality, production-like 
 
 Analyzes source/bytecode/binaries **without running** the program — white-box "automated security code review". IDE / PR / CI.
 
-![[13/sast_scan_pipeline_example.svg|595]] ![[13/sast_ast_example.png|357]]
+![[13/sast_scan_pipeline_example.svg|533]] ![[13/sast_ast_example.png|492]]
 
 **Steps:** Parse (AST) → data flow → control flow → rules → report.
 
@@ -1041,6 +1087,9 @@ Analyzes source/bytecode/binaries **without running** the program — white-box 
 | **CVE** | Public ID (e.g. **CVE-2021-44228**) |
 | **CVSS** | Severity score — high ≠ exploitable **in your** app |
 | Advisories | OSV, NVD, GitHub, maintainers |
+>**CVE** = Common Vulnerabilities and Exposures — public ID for a known vuln (e.g. `CVE-2021-44228`).
+					
+>**CVSS** = Common Vulnerability Scoring System — severity score (0–10). High ≠ automatically exploitable in _your_ app.
 
 🔑 **Identification ≠ risk assessment.** Ask: version present? exposed? fix available?
 
@@ -1223,17 +1272,11 @@ Guides: OSSTMM, PTES, **NIST SP 800-115**, OWASP WSTG, MASTG. Practice: ZAP, Jui
 | Maximum depth | White (user + admin) |
 | Balanced | Grey (user only) |
 
-### 30.8 Spring wiring
+### 30.8 Spring wiring — ⛔ skip for final
 
-| Situation | Use |
-| --- | --- |
-| Your own service | `@Component` + constructor `@Autowired` |
-| Library you can't annotate | `@Bean` in `@Configuration` |
-| Swap DB ↔ file without editing domain | Interface + DI |
-| Data class (`Customer`) | Plain `new`, not a bean |
-| JWT API filter chain | CSRF off, `STATELESS`, public `/api/auth/**`, `JwtAuthFilter` before username/password (§6) |
+_Background only (L8 / Boot labs). Not exam content._
 
-### 30.9 First-party AuthN (password / JWT)
+### 30.9 First-party AuthN (password / JWT) ✅
 
 | Goal | Use | Why |
 | --- | --- | --- |
@@ -1315,10 +1358,8 @@ Design → threat modeling, Code → secure coding + SAST, Build → SAST + SCA,
 | **CVE vs CVSS** | ID vs score — neither = exploitable here |
 | **Direct vs transitive** | You listed it vs pulled in (Log4j) |
 | **Manifest vs lockfile** | Declared vs **resolved** (prefer lockfiles) |
-| **Bean vs POJO** | Spring-managed vs `new` |
-| **DI vs DI+interface** | Swap object vs swap implementation without editing class |
-| **`@Bean` vs `@Component`** | Libraries vs your classes |
-| **Constructor vs field injection** | Recommended vs not |
+| ~~**Bean vs POJO**~~ | ⛔ skip (Spring) |
+| ~~**DI / `@Bean` / `@Component`**~~ | ⛔ skip (Spring) |
 | **AuthN vs AuthZ** | Who are you? vs are you allowed? |
 | **401 vs 403** | Not authenticated vs authenticated-but-forbidden |
 | **Hash vs encrypt (passwords vs PII)** | One-way verify vs two-way recover with key |
@@ -1416,30 +1457,30 @@ Design → threat modeling, Code → secure coding + SAST, Build → SAST + SCA,
 
 ## 📍 Reverse Index — lecture → section
 
-| Lecture | Lands in |
-| --- | --- |
-| **L8** DI / Spring / onion | §1 — §2 — §3 — **§30.8** |
-| **L9.1** Auth / JWT / env / UUID / DTO | §4 — §5 — **§30.9** |
-| **L9.2** Spring Security | §6 — **§30.8 / §30.9** |
-| **L10** AuthZ / validation / errors | §7 — §8 — **§30.10** |
-| **L11** DB encryption | §9 — **§30.11** |
-| **L12.1** CORS | §21 — §22 — **§30.2** |
-| **L12.2** Session cookies | §20 — **§30.1** |
-| **L12.3** Security headers | §23 — **§30.3** |
-| **L13** Security testing | §24–§29 — **§30.6–30.7, 30.12** |
-| **L14.1** OAuth / OIDC | §15–§19 — **§30.4** |
-| **L14.2** TLS / certificates | §10–§14 — **§30.5** |
+| Lecture | Lands in | Final? |
+| --- | --- | --- |
+| **L8** DI / Spring / onion | §1–§3 — §30.8 | ⛔ skip |
+| **L9.1** Auth / JWT / env / UUID / DTO | §4–§5 — **§30.9** | ✅ |
+| **L9.2** Auth filter / JWT API ideas | §6 (concepts) — **§30.9** | ✅ ideas · ⛔ Boot code |
+| **L10** AuthZ / validation / errors | §7–§8 — **§30.10** | ✅ |
+| **L11** DB encryption | §9 — **§30.11** | ✅ |
+| **L12.1** CORS | §21–§22 — **§30.2** | ✅ |
+| **L12.2** Session cookies | §20 — **§30.1** | ✅ |
+| **L12.3** Security headers | §23 — **§30.3** | ✅ |
+| **L13** Security testing | §24–§29 — **§30.6–30.7, 30.12** | ✅ |
+| **L14.1** OAuth / OIDC | §15–§19 — **§30.4** | ✅ |
+| **L14.2** TLS / certificates | §10–§14 — **§30.5** | ✅ |
 
-_Cross-links to midterm:_ crypto primitives & PKI detail → **X1 §17**, verification triage philosophy → **X1 §18**, privacy of test data → **X1 §5.5**.
+_Cross-links to midterm:_ crypto primitives & PKI detail → **X1 §17**, verification triage philosophy → **X1 §18**, privacy of test data → **X1 §5.5**. Threat names → [[X2 - Common Vulnerabilities and Threats|X2]].
 
-## 🎯 Revision Order
+## 🎯 Revision Order _(closed-book final: L9–14)_
 
 1. **§0 + §30 Selection Guide** — place every question on a layer, then pick the tool.
-2. **§4–§8** first-party AuthN/AuthZ/validation — densest lab exam surface with the restaurant API.
+2. **§4–§5 + §6 concepts + §7–§8** — AuthN / JWT / AuthZ / validation (no Spring code).
 3. **§9** at-rest vs **§10–§14** TLS — two different “encrypt” answers.
-4. **§20–§23** browser boundary (cookies, SOP/CORS, headers).
+4. **§20–§23** browser boundary (cookies, SOP/CORS, headers) + [[X2 - Common Vulnerabilities and Threats|X2]] XSS/CSRF/MITM.
 5. **§15–§19** OAuth/OIDC — access vs ID, PKCE vs Implicit, checklist.
 6. **§24–§29** testing — five questions + restaurant-API lenses.
 7. **§31 Confusions** then **§33 Short-Answer Drill** — write answers, don't only read.
-8. **§1–§3** Spring/DI as the wiring that makes the rest testable.
-9. Sweep **§32 Numbers** in the last pass.
+8. Sweep **§32 Numbers** in the last pass.
+9. ~~§1–§3 / §30.8 Spring~~ — **skip** unless you still need lab debugging.

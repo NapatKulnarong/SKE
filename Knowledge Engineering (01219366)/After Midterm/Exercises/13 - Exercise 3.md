@@ -1,0 +1,349 @@
+# [Exercise] Inferred instances — Sandwich
+
+**Course:** Knowledge Engineering (01219366)  
+**Source:** `After Midterm/References/13-Ex3-โจทย์ inferred instance.pdf`  
+**Type:** paper-based (what does the reasoner classify?)  
+**Solution:** [[Solutions/13 - Exercise 3|Solutions / Ex 3]]
+
+> Given the ontology (hierarchy, disjoints, properties, **defined** sandwich classes, individuals + facts), decide for each sandwich individual which **defined subclasses** it is inferred into (if any). Recall [[../Notes/12.1 - More on designing ontology|L12.1]] defined classes + [[../Notes/12.2 - Ontology Reasoning|OWA]].
+
+---
+
+## Schema + definitions
+
+![[Screenshot 2026-11-30 at 17.39.12.png]]
+
+![[Screenshot 2026-11-30 at 17.39.25.png]]
+
+---
+
+## Individual facts
+
+![[Screenshot 2026-11-30 at 17.39.57.png]]
+
+---
+
+## What you need to do
+
+For **each** individual above, list which of these it is **inferred** into (can be more than one, or none):
+
+`VeggieSandwich` · `NoBeefSandwich` · `NormalSandwich` · `PowerSandwich` · `ValueSandwich` · `HealthySandwich`
+
+> [!tip] Before you start
+>
+> 1. Count fillings by **class** (LeafVegetable vs Vegetable vs Meat vs Beef…).  
+> 2. `hasCheese` / `hasSauce` only count if asserted on those properties — cheese used as `hasFilling` does **not** satisfy `hasCheese some Cheese`.  
+> 3. **`NoBeefSandwich`** uses `not (hasFilling some Beef)` → under **OWA**, missing beef ≠ proven “no beef.” Mark carefully what a reasoner actually infers vs what looks true on paper.
+
+| Sandwich        | Cheese      | Meat                | Nut      | Sauce      | Vegetable             |
+| --------------- | ----------- | ------------------- | -------- | ---------- | --------------------- |
+| VeggieSandwich  | —           | —                   | —        | —          | ≥2 Leaf, ≥4 Vegetable |
+| NoBeefSandwich  | —           | **not** some Beef   | —        | —          | —                     |
+| NormalSandwich  | some Cheese | some Meat           | —        | some Sauce | some Vegetable        |
+| PowerSandwich   | —           | ≥1 Beef, ≥2 Meat    | some Nut | —          | —                     |
+| ValueSandwich   | some Cheese | ≥3 Meat             | —        | —          | some Vegetable        |
+| HealthySandwich | —           | ≥1 Seafood, ≤1 Pork | —        | —          | ≥3 Vegetable          |
+
+---
+
+## Solution
+
+> 🟢 = rule passed · 🔴 = not passed  
+> **Inferred** = every required cell for that class is 🟢 (reasoner-safe)  
+> **NoBeef (paper)** = separate column: “no beef asserted on the sheet” — **not** counted as inferred under OWA
+
+---
+
+### `buffsandwich`
+
+- **3 Beef:** `roast_beef`, `seared_beef`, `braised_beef`
+- **1 Nut:** `macadamia`
+- **2 RootVegetable:** `sweet_potato`, `carrot` → Leaf = 0, Veg = 2
+- **Cheese / Sauce / Seafood / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🟢≥1 Beef, ≥2 Meat==    | ==🟢some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `PowerSandwich`
+**NoBeef (paper):** ==🔴no==
+
+---
+
+### `chickandvegsandwich`
+
+- **2 Chicken:** `fried_chicken`, `sousvide_chicken` → Meat = 2, Beef = 0
+- **2 Leaf:** `butterhead`, `cabbage`
+- **2 FruitVegetable:** `tomato`, `cucumber` → Veg = 4
+- **Cheese / Sauce / Nut / Seafood / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🟢≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `VeggieSandwich`
+**NoBeef (paper):** ==🟢yes==
+
+---
+
+### `lightsandwich`
+
+- **1 Seafood:** `seared_fish`
+- **1 Pork:** `roast_pork` → Meat = 2
+- **2 Leaf:** `arugula`, `lettuce`
+- **2 FruitVegetable:** `cucumber`, `tomato` → Veg = 4
+- **Cheese / Sauce / Nut / Beef:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🟢≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🟢≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `HealthySandwich`, `VeggieSandwich`
+**NoBeef (paper):** ==🟢yes==
+
+---
+
+### `lowcalsandwich`
+
+- **2 Seafood (Fish):** `steamed_seabass`, `smoked_salmon` → Meat = 2
+- **2 Leaf:** `arugula`, `lettuce`
+- **1 Bulb:** `onion` → Veg = 3 · Leaf = 2
+- **Cheese / Sauce / Nut / Beef / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🟢≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `HealthySandwich`
+**NoBeef (paper):** ==🟢yes==  
+*(Veggie fails: only 3 Vegetable)*
+
+---
+
+### `lunchsandwich`
+
+- **2 Cheese (`hasCheese`):** `cheddar`, `mozzarella`
+- **1 Beef:** `braised_beef` → Meat = 1
+- **1 Sauce:** `salad_cream`
+- **1 Leaf:** `lettuce` → Veg = 1
+- **Nut / Seafood / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🟢some Cheese== | ==🟢some Meat==           | —              | ==🟢some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🟢some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `NormalSandwich`
+**NoBeef (paper):** ==🔴no==
+
+---
+
+### `meatloversandwich`
+
+- **2 Pork:** `braised_pork`, `grilled_pork`
+- **2 Beef:** `seared_beef`, `braised_beef` → Meat = 4
+- **1 Nut:** `almond`
+- **Cheese / Sauce / Vegetable / Seafood:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🔴some Vegetable==        |
+| PowerSandwich   | —                 | ==🟢≥1 Beef, ≥2 Meat==    | ==🟢some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🔴some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `PowerSandwich`
+**NoBeef (paper):** ==🔴no==  
+*(Healthy: 2 Pork > max 1)*
+
+---
+
+### `mcsandwich`
+
+- **1 Nut:** `macadamia`
+- **2 Beef:** `roast_beef`, `braised_beef`
+- **1 Pork:** `braised_pork` → Meat = 3
+- **2 Cheese as `hasFilling` only:** `gouda`, `cheddar` → **not** `hasCheese`
+- **Sauce / Vegetable / Seafood:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🔴some Vegetable==        |
+| PowerSandwich   | —                 | ==🟢≥1 Beef, ≥2 Meat==    | ==🟢some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🔴some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `PowerSandwich`
+**NoBeef (paper):** ==🔴no==  
+*(`hasFilling` cheese ≠ `hasCheese some Cheese`)*
+
+---
+
+### `mixmeatsandwich`
+
+- **1 Cheese (`hasCheese`):** `mozzarella`
+- **1 Sauce:** `ranch_dressing`
+- **1 Chicken / 1 Pork / 1 Beef:** `roast_chicken`, `grilled_pork`, `braised_beef` → Meat = 3
+- **1 Leaf + 1 FruitVegetable:** `lettuce`, `tomato` → Veg = 2 · Leaf = 1
+- **Nut / Seafood:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🟢some Cheese== | ==🟢some Meat==           | —              | ==🟢some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🟢≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🟢some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `NormalSandwich`, `ValueSandwich`
+**NoBeef (paper):** ==🔴no==
+
+---
+
+### `mixvegsandwich`
+
+- **2 Leaf:** `lettuce`, `spinach`
+- **Other veg:** `artichoke`, `sweet_potato`, `kohlrabi`, `onion`, `tomato` → Veg = 7 · Leaf = 2
+- **Meat / Cheese / Sauce / Nut / Beef / Pork / Seafood:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🟢≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🔴some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `VeggieSandwich`
+**NoBeef (paper):** ==🟢yes==
+
+---
+
+### `proteinsandwich`
+
+- **1 Cheese (`hasCheese`):** `gouda`
+- **2 Chicken + 1 Pork:** `roast_chicken`, `sousvide_chicken`, `grilled_pork` → Meat = 3 · Beef = 0
+- **3 Leaf:** `arugula`, `lettuce`, `spinach` → Veg = 3 · Leaf = 3
+- **Sauce / Nut / Seafood:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🟢some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🟢some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `ValueSandwich`
+**NoBeef (paper):** ==🟢yes==  
+*(Veggie: Veg = 3 < 4 · Normal: no Sauce)*
+
+---
+
+### `seafoodsandwich`
+
+- **2 Seafood:** `seared_fish`, `panseared_prawn` → Meat = 2
+- **2 Leaf:** `lettuce`, `spinach`
+- **2 FruitVegetable:** `cucumber`, `sweetcorn` → Veg = 4
+- **Cheese / Sauce / Nut / Beef / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🟢≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🟢**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🟢some Vegetable==        |
+| PowerSandwich   | —                 | ==🔴≥1 Beef, ≥2 Meat==    | ==🔴some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🔴≥3 Meat==             | —              | —                | ==🟢some Vegetable==        |
+| HealthySandwich | —                 | ==🟢≥1 Seafood, ≤1 Pork== | —              | —                | ==🟢≥3 Vegetable==          |
+
+**Inferred:** `HealthySandwich`, `VeggieSandwich`
+**NoBeef (paper):** ==🟢yes==
+
+---
+
+### `superbeefsandwich`
+
+- **3 Beef:** `braised_beef`, `seared_beef`, `roast_beef` → Meat = 3
+- **1 Nut:** `walnut`
+- **Cheese / Sauce / Vegetable / Seafood / Pork:** none
+
+| Sandwich        | Cheese            | Meat                      | Nut            | Sauce            | Vegetable                   |
+| --------------- | ----------------- | ------------------------- | -------------- | ---------------- | --------------------------- |
+| VeggieSandwich  | —                 | —                         | —              | —                | ==🔴≥2 Leaf, ≥4 Vegetable== |
+| NoBeefSandwich  | —                 | ==🔴**not** some Beef==   | —              | —                | —                           |
+| NormalSandwich  | ==🔴some Cheese== | ==🟢some Meat==           | —              | ==🔴some Sauce== | ==🔴some Vegetable==        |
+| PowerSandwich   | —                 | ==🟢≥1 Beef, ≥2 Meat==    | ==🟢some Nut== | —                | —                           |
+| ValueSandwich   | ==🔴some Cheese== | ==🟢≥3 Meat==             | —              | —                | ==🔴some Vegetable==        |
+| HealthySandwich | —                 | ==🔴≥1 Seafood, ≤1 Pork== | —              | —                | ==🔴≥3 Vegetable==          |
+
+**Inferred:** `PowerSandwich`
+**NoBeef (paper):** ==🔴no==
+
+---
+
+## Quick answer key
+
+| Sandwich              | Inferred (reasoner) | NoBeef (paper only) |
+| --------------------- | ------------------- | ------------------- |
+| `buffsandwich`        | Power               | ==🔴no==            |
+| `chickandvegsandwich` | Veggie              | ==🟢yes==           |
+| `lightsandwich`       | Healthy, Veggie     | ==🟢yes==           |
+| `lowcalsandwich`      | Healthy             | ==🟢yes==           |
+| `lunchsandwich`       | Normal              | ==🔴no==            |
+| `meatloversandwich`   | Power               | ==🔴no==            |
+| `mcsandwich`          | Power               | ==🔴no==            |
+| `mixmeatsandwich`     | Normal, Value       | ==🔴no==            |
+| `mixvegsandwich`      | Veggie              | ==🟢yes==           |
+| `proteinsandwich`     | Value               | ==🟢yes==           |
+| `seafoodsandwich`     | Healthy, Veggie     | ==🟢yes==           |
+| `superbeefsandwich`   | Power               | ==🔴no==            |
+
+> [!note] Do **not** answer `NoBeefSandwich` as inferred
+>
+> `NoBeefSandwich ≡ Sandwich and not (hasFilling some Beef)`.  
+> Under **OWA**, “no beef listed on the sheet” ≠ proven “no beef.” A normal OWL reasoner usually **will not** classify into `NoBeefSandwich` without a negative assertion or closure.  
+> Put **yes** in the NoBeef column only as a paper observation — keep it **out** of the Inferred column.
+
+> [!tip] When it **would** become NoBeef
+>
+> `≡` only defines the meaning. Classification still needs **proof** of `not (hasFilling some Beef)`. That becomes provable if you also have e.g.:
+>
+> - a **negative** assertion: this sandwich does **not** have beef, or  
+> - a **closure**: `hasFilling only {…listed fillers…}` (nothing else is possible)  
+>
+> Then the reasoner can infer `NoBeefSandwich`.
+
+> [!abstract] One-liner for the exam
+>
+> `≡` = definition. Classification still needs **proof**. For `not …`, “not written down” is **not** proof under OWA → **don’t answer NoBeef** as inferred.

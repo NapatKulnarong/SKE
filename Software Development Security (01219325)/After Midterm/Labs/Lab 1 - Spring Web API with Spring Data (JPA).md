@@ -1,4 +1,4 @@
-  ## Part 1: Controller (Steps 5-8)
+## Part 1: Controller (Steps 5-8)
 
 **Step 5: Create package `controller`**
 
