@@ -1,0 +1,56 @@
+<svg width="100%" viewBox="0 0 820 250" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Reasoner vs SHACL</title>
+<desc>Reasoner classifies and checks consistency; SHACL validates shapes and reports; neither repairs.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- LEFT reasoner -->
+<rect x="14" y="14" width="386" height="176" rx="12" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="176" rx="3" fill="rgb(45,85,140)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(28,62,105)">Reasoner</text>
+
+<rect x="34" y="56" width="140" height="48" rx="8" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.6"/>
+<text x="104" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(28,62,105)">Ontology</text>
+<text x="104" y="94" text-anchor="middle" font-size="11" fill="rgb(80,80,80)">axioms</text>
+
+<line x1="176" y1="80" x2="218" y2="80" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="197" y="68" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(80,80,80)">infer</text>
+
+<rect x="220" y="56" width="160" height="48" rx="8" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="300" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">Classify</text>
+<text x="300" y="94" text-anchor="middle" font-size="11" fill="rgb(8,80,65)">+ consistency</text>
+
+<text x="34" y="132" font-size="12" fill="rgb(28,62,105)">Outputs: Nothing / inferred types</text>
+<text x="34" y="154" font-size="12" fill="rgb(45,85,140)">Does not repair the ontology</text>
+<text x="34" y="174" font-size="11" fill="rgb(80,80,80)">Logical failure modes</text>
+
+<!-- RIGHT SHACL -->
+<rect x="420" y="14" width="386" height="176" rx="12" fill="rgb(238,237,254)" stroke="rgb(83,74,183)" stroke-width="0.75"/>
+<rect x="420" y="14" width="6" height="176" rx="3" fill="rgb(83,74,183)"/>
+<text x="440" y="40" font-size="15" font-weight="700" fill="rgb(60,52,137)">SHACL</text>
+
+<rect x="440" y="56" width="100" height="48" rx="8" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.6"/>
+<text x="490" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">Data</text>
+<text x="490" y="94" text-anchor="middle" font-size="11" fill="rgb(80,80,80)">graph</text>
+
+<rect x="552" y="56" width="100" height="48" rx="8" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.6"/>
+<text x="602" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">Shapes</text>
+<text x="602" y="94" text-anchor="middle" font-size="11" fill="rgb(80,80,80)">graph</text>
+
+<line x1="654" y1="80" x2="688" y2="80" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+
+<rect x="690" y="56" width="96" height="48" rx="8" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.6"/>
+<text x="738" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="rgb(120,78,10)">Report</text>
+<text x="738" y="94" text-anchor="middle" font-size="10" fill="rgb(120,78,10)">conforms...</text>
+
+<text x="440" y="132" font-size="12" fill="rgb(60,52,137)">focusNode, path, component</text>
+<text x="440" y="154" font-size="12" fill="rgb(83,74,183)">Detects only; graphs unchanged</text>
+<text x="440" y="174" font-size="11" fill="rgb(80,80,80)">Data-shape failure modes</text>
+
+<!-- Shared footer -->
+<rect x="14" y="204" width="792" height="36" rx="8" fill="rgb(250,236,231)" stroke="rgb(153,60,29)" stroke-width="0.6"/>
+<text x="410" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(133,50,22)">Neither repairs your graph</text>
+</svg>

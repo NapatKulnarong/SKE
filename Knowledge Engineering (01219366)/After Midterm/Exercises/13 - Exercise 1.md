@@ -89,7 +89,7 @@ These are particular stores, not kinds of branch. Putting them as subclasses is 
 
 **Solution**: Make them **individuals** of `Branch`
 
-![[Image 30-11-2569 BE at 13.09.png]]
+![[13/ex1_branches_as_individuals.png]]
 
 #### B. `Section ⊑ Store` (wrong is-a)
 
@@ -103,7 +103,7 @@ A section then should be part of branch, not kind of store.
 - Remove `Section ⊑ Store`. Keep `Section` as its own class
 - Connect with: `Branch hasSection Section` / `Section isInBranch Branch`.  
 
-![[Image 30-11-2569 BE at 13.16.png]]
+![[13/ex1_section_hasSection.png]]
 
 #### C. Cannot express recipe amount
 
@@ -127,11 +127,11 @@ RecipeItem
 
 4. **Restrictions** (Optional)
 
-![[Screenshot 2569-11-30 at 13.41.04.png]]
-![[Screenshot 2569-11-30 at 13.40.41.png]]
-![[Screenshot 2569-11-30 at 13.40.30 1.png]]
-![[Screenshot 2569-11-30 at 13.40.53 1.png]]
-![[Image 30-11-2569 BE at 13.49.png]]
+![[13/ex1_restriction_a.png]]
+![[13/ex1_restriction_b.png]]
+![[13/ex1_restriction_c.png]]
+![[13/ex1_restriction_d.png]]
+![[13/ex1_restriction_e.png]]
 
 #### D. `Product ≡ ∃hasPrice.float` 
 
@@ -278,7 +278,7 @@ Vegetable
 - Any meat product that is more expensive than **200 Baht per 100 grams** is called expensive meat.  
 - Assume the price unit for all meat is **baht per 100 grams**.
 
-![[Image 30-11-2569 BE at 14.32.png]]
+![[13/ex1_expensive_meat.png]]
 
 ### 2. **Product sold at a branch**  
 
@@ -311,15 +311,15 @@ hasSection o sellingProduct
 Meaning: `hasSection ∘ sellingProduct ⊑ soldProduct`  
 If branch has section S, and S `sellingProduct` P ⇒ branch `soldProduct` P.
 
-![[Screenshot 2569-11-30 at 14.42.19 1.png]]
-![[Screenshot 2569-11-30 at 14.42.12.png]]
+![[13/ex1_property_chain.png]]
+![[13/ex1_property_chain_detail.png]]
 
 ### 3. **High-sugar drink**  
 
 - Any drink with sugar level higher than **5 grams per 100 ml** is considered a high-sugar drink.  
 - Assume the sugar level unit is **grams per 100 ml**.
 
-![[Screenshot 2569-11-30 at 14.41.33.png]]
+![[13/ex1_high_sugar_drink.png]]
 
 
 ### 4. **Vegetarian recipe**

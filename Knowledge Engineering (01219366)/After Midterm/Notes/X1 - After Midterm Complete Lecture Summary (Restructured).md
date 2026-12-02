@@ -1,401 +1,537 @@
-> [!abstract] How this is organized
-> **Not by lecture order alone.** After midterm KE is one pipeline: **say facts in FOL → infer with rules → encode OWL/SWRL → let a reasoner classify → validate data with SHACL**.
->
-> Midterm ontology craft (classes, properties, Manchester, SPARQL, inferred hierarchy) stays in [[../../Before Midterm/Lectures/Pro Max|Pro Max]]. This **X1** covers **L8–L14** (+ Ex13 reasoning/debugging skills).
->
-> Style matches SoftDevSec after-midterm X1: one place per idea, **🔑** high-yield, **⚠️** classic traps, cross-links to detailed notes.
+# X1 — After Midterm Complete Lecture Summary
 
-🔑 **Meta-instruction:** every tool answers a **different question**. FOL ≠ OWL syntax; SWRL ≠ class ≡; reasoner classify ≠ SHACL validate; **OWA** means missing ≠ false.
+**Course:** 01219366 Knowledge Engineering · **Scope:** L8.1–L14 (after midterm)  
+**Use:** one-go revision note (lecture order). Midterm OWL craft → [[../../Before Midterm/Lectures/Pro Max|Pro Max]]. Final 6-Q kit → [[X2 - Final Exam Kit (6 Questions)|X2]].
 
----
+> :LiLightbulb: **Three laws for the whole half** — (1) **OWA:** not asserted ≠ proven false. (2) Only **`≡` (defined)** auto-classifies individuals. (3) **Reasoner infers / checks consistency**; **SHACL validates data** — neither repairs your graph.
 
-## 📑 Index — Units & Topics
-
-- **[[#0. The One Pipeline|UNIT 0 — THE SPINE]]**
-- **[[#UNIT I — FIRST-ORDER LOGIC — _L8.1–8.2_|UNIT I — FOL]]** — _L8_
-  - [[#1. Why FOL|§1 — Why FOL]]
-  - [[#2. Building blocks|§2 — Terms, predicates, quantifiers]]
-  - [[#3. NL → FOL & n-ary|§3 — NL → FOL, categories, n-ary]]
-- **[[#UNIT II — LOGICAL INFERENCE — _L9_|UNIT II — INFERENCE]]** — _L9_
-  - [[#4. Entailment & Horn|§4 — Entailment, Horn, Modus Ponens]]
-  - [[#5. Forward vs backward chaining|§5 — Forward / backward chaining]]
-  - [[#6. FOL inference extras|§6 — UI, unification, GMP]]
-- **[[#UNIT III — SWRL — _L10_|UNIT III — SWRL]]** — _L10_
-  - [[#7. Rules on top of OWL|§7 — What SWRL is / is not]]
-  - [[#8. Writing & running rules|§8 — Protégé / Pellet habits]]
-- **[[#UNIT IV — ONTOLOGY DESIGN PATTERNS — _L11_|UNIT IV — ODPs]]** — _L11_
-  - [[#9. ODP families|§9 — Types of ODP]]
-  - [[#10. N-ary & content patterns|§10 — N-ary, CPs, reuse]]
-- **[[#UNIT V — DESIGN FOR REASONERS — _L12.1_|UNIT V — DESIGN]]** — _L12.1_
-  - [[#11. Value partition & covering|§11 — Value partition, covering]]
-  - [[#12. Defined classes, complement, role chains|§12 — ≡, complement, chains]]
-- **[[#UNIT VI — REASONING & DEBUGGING — _L12.2 + Ex13_|UNIT VI — REASONING]]** — _L12.2 / Ex13_
-  - [[#13. What the reasoner does|§13 — Classify, consistency]]
-  - [[#14. Inconsistency patterns|§14 — Class vs instance errors]]
-  - [[#15. Defined classes & OWA (NoBeef)|§15 — ≡ checks + OWA]]
-- **[[#UNIT VII — SHACL — _L14_|UNIT VII — SHACL]]** — _L14_
-  - [[#16. Shapes vs ontology|§16 — Validate ≠ classify]]
-  - [[#17. Core constraints|§17 — Targets, paths, constraints]]
-- **[[#UNIT VIII — EXAM KIT|UNIT VIII — EXAM KIT]]**
-  - [[#18. High-yield confusions|§18 — Confusions]]
-  - [[#19. One-line recalls|§19 — One-liners]]
-  - [[#20. Short drill|§20 — Drill]]
-  - [[#📍 Reverse Index|📍 Reverse Index]] · [[#🎯 Revision Order|🎯 Revision Order]]
+**Pipeline (mental model):** English/domain → FOL → OWL (+ SWRL) → reasoner classify → SHACL validate.
 
 ---
 
-## 0. The One Pipeline
+## 📑 Index
 
-```svg-prompt
-TITLE: ke_after_midterm_pipeline
-LAYOUT: horizontal 6 stages with arrows
-STAGES:
-  1 Knowledge in English / domain
-  2 FOL (predicates, ∀∃, rules)
-  3 OWL ontology (classes, props, ≡/⊑)
-  4 SWRL rules (IF body THEN head)
-  5 Reasoner (classify + consistency)
-  6 SHACL (validate instance data)
-CAPTION: each stage fails differently — wrong FOL ≠ inconsistent OWL ≠ SHACL violation
-SIZE: ~960x220
+- [[#8.1 First-Order Logic (FOL)]]
+- [[#8.2 FOL II — Natural language → FOL]]
+- [[#9 Logical inference (FOL)]]
+- [[#10 Ontology and inference rules (SWRL)]]
+- [[#11 Ontology Design Patterns]]
+- [[#12.1 More on designing ontology]]
+- [[#12.2 Ontology reasoning (debugging)]]
+- [[#14 SHACL Core (validation)]]
+- [[#Exam kit]]
+
+---
+
+## 8.1 First-Order Logic (FOL)
+
+_Detail note: [[8.1 - First-Order Logic (FOL)|8.1]]_
+
+### Why FOL
+
+Propositional logic treats each statement as one block — you cannot write “all cats are mammals” once and reuse it. FOL adds **objects**, **relations**, and **quantifiers**.
+
+| Want | FOL element | Example |
+| --- | --- | --- |
+| Particular object | Constant | `Alex`, `Buddy` |
+| “Any …” | Variable | `x`, `y` |
+| Object without naming it | Function | `ColorOf(Buddy)` |
+| Property | Unary predicate | `Dog(Buddy)` |
+| Relationship | Binary / n-ary predicate | `Owns(Alex, Buddy)` |
+
+**Ontology map:** constant ≈ **instance** · unary predicate ≈ **class** · binary predicate ≈ **property**.
+
+### Terms vs predicates
+
+| | **Term** | **Predicate** |
+| --- | --- | --- |
+| Is | Object (or names one) | True / False sentence |
+| Kinds | Constant, variable, function | Unary, n-ary |
+| English | Noun / NP | Verb / VP |
+
+> :LiLightbulb: **Function ≠ predicate** — `fatherOf(x)` returns an **object** (term). `Father(x,y)` is a **sentence** (T/F). Connectives join sentences, not functions.
+
+> :LiLightbulb: **Argument order matters** — `FatherOf(John,Tom)` ≠ `FatherOf(Tom,John)`. Define the reading once and stick to it.
+
+**Quick classify:** does it return an object/value → term/function; true/false → predicate.
+
+| Expression | Kind |
+| --- | --- |
+| `Steve`, `Mary` | Constant |
+| `Shape(box)`, `Subtract(14,2)`, `MotherOf(FatherOf(Steve))` | Function |
+| `Father(John,Tom)`, `Round(balloon)` | Predicate |
+
+**Illegal patterns:** predicate as argument of predicate/function; function used as a whole sentence with `→`.
+
+### Syntax, models, quantifiers
+
+- **Atomic sentence:** predicate + terms, e.g. `Brother(Richard,John)`.
+- **Connectives:** `¬ ∧ ∨ → ↔` (precedence: ¬ highest … ↔ lowest).
+- **Model / interpretation:** maps symbols → domain objects/relations; a model makes the KB true.
+- **`∀x P`:** true for **every** object. **`∃x P`:** true for **at least one**.
+
+> :LiLightbulb: **Pairing rule** — **`∀` with `→`**, **`∃` with `∧`**.  
+> All dogs bark: `∀x Dog(x) → Bark(x)` — **not** `∀x Dog(x) ∧ Bark(x)` (that says everything is a barking dog).  
+> Some dogs are cute: `∃x Dog(x) ∧ Cute(x)` — **not** `∃x Dog(x) → Cute(x)` (true for any non-dog).
+
+**Negation push (flip quantifier):**
+
+| | |
+| --- | --- |
+| `¬∃x P` | `≡ ∀x ¬P` |
+| `¬∀x P` | `≡ ∃x ¬P` |
+| `¬(A → B)` | `≡ A ∧ ¬B` |
+
+> :LiLightbulb: **“No bird flies” ≠ “Not all birds fly”** — `∀x Bird(x) → ¬Fly(x)` vs `∃x Bird(x) ∧ ¬Fly(x)`.
+
+**Nested quantifiers:** same type → order free; **different types → order matters**.
+
+| FOL | Reading |
+| --- | --- |
+| `∀x ∃y Loves(x,y)` | Everyone loves **someone** (can differ) |
+| `∃y ∀x Loves(x,y)` | **One** person loved by everyone (stronger) |
+
+### Equality & ontology assumptions
+
+- `=` = same object; use `≠` when counting distinct people.
+- “Richard’s brothers are John and Geoffrey” needs: both brothers, John≠Geoffrey, **and** ∀x Brother(x,Richard) → (x=John ∨ x=Geoffrey).
+
+| Assumption | Meaning | Ontology? |
+| --- | --- | --- |
+| Unique-name | Different constants = different objects | **Not** assumed |
+| Closed-world | Unknown atomic = false | **Not** — use **OWA** |
+| Domain closure | Only named objects exist | **Not** assumed |
+
+> :LiLightbulb: Ontology uses **open world**: unknown is **not** false; different IRIs **may** be same individual unless `differentFrom` / UNA asserted.
+
+---
+
+## 8.2 FOL II — Natural language → FOL
+
+_Detail: [[8.2 - First-Order Logic II - Natural Language → FOL|8.2]]_
+
+### Subject / predicate → FOL
+
+English subject/object → **terms**; English verb → **predicate**.
+
+| English | FOL |
+| --- | --- |
+| Tom sells his car | `Sell(Tom, HisCar)` (if that car is named) |
+| Tom sells **a** car | `∃x Car(x) ∧ Sell(Tom,x)` |
+| Alex owns dog Buddy | `OwnerOf(Alex,Buddy) ∧ Dog(Buddy)` |
+
+### Categories: unary vs reified
+
+| Style | Example | Flexibility |
+| --- | --- | --- |
+| **A** Unary class-like | `FrenchRestaurant(GR)` | New type → change schema |
+| **B** Reify category | `ISA(GR, FrenchRestaurant)`, `AKO(FrenchRestaurant, Restaurant)` | Categories as objects; add types as instances |
+
+> :LiLightbulb: **`Sell(Tom, Car)` is wrong** for “a car” — `Car` would name one fixed object. Use `∃x Car(x) ∧ Sell(Tom,x)` (or ISA form).
+
+### N-ary → event reification
+
+Fat predicates with changing arity (`PresidentOf(Tom,JJ)` vs with branch/dates) don’t share structure, and separate binaries **don’t bind** the roles to one event.
+
+**Fix:** introduce event `w`:
+
+```text
+∃w ISA(w, PresidentOf) ∧ isPresident(w,Tom) ∧ ofCompany(w,JJ) ∧ …
 ```
 
-🔑 **Three laws of this half**
+Same idea later as OWL **n-ary ODP** / `RecipeItem` / `AwardReceipt` / `PositionEvent`.
 
-1. **Open World (OWA):** not asserted ≠ proven false. Especially kills naive `not (P some C)` classification (e.g. NoBeef).
-2. **Primitive ⊑ vs defined ≡:** only **≡** (necessary **and** sufficient) pulls individuals into a named class by matching fillers.
-3. **Reasoner ≠ validator:** OWL/SWRL **infer**; SHACL **checks** shapes and reports violations — it does not “fix” the ontology for you.
+### English connectives & quantifier traps
 
-Explicit “does not replace” lines:
-- FOL vocabulary ≠ Manchester syntax (same ideas, different exam surface)
-- SWRL ≠ replacing all class definitions (use ≡ when it’s a definition)
-- Property chain ≠ SWRL (chains are OWL axioms; rules are IF–THEN)
-- Disjoint ≠ covering (partition needs both)
-- Functional ≠ InverseFunctional
-- `hasFilling` cheese ≠ `hasCheese` (property identity matters — Ex3)
-
----
-
-# UNIT I — FIRST-ORDER LOGIC — _L8.1–8.2_
-
-_Detail notes: [[8.1 - First-Order Logic (FOL)|8.1]] · [[8.2 - First-Order Logic II - Natural Language → FOL|8.2]]_
-
-## 1. Why FOL
-
-**Propositional logic** can’t reuse one rule across many individuals (“every human is mortal” once).
-
-**FOL** adds:
-- **Constants** — `tom`, `buddy`
-- **Variables** — `x`, `y`
-- **Functions** — `fatherOf(x)` (term that denotes an object)
-- **Predicates** — `Human(x)`, `Loves(x,y)` (true/false)
-- **Quantifiers** — `∀`, `∃`
-
-Ontology link (midterm → here): **class ≈ unary predicate**, **property ≈ binary (or n-ary via reification)**.
-
-## 2. Building blocks
-
-| Piece | Role | Example |
-| --- | --- | --- |
-| Term | Names an **object** | `tom`, `x`, `motherOf(x)` |
-| Atomic sentence | Predicate on terms | `Cat(tom)`, `Owns(tom, buddy)` |
-| Connectives | Build complex sentences | `∧ ∨ → ¬ ↔` |
-| Quantifiers | Talk about **all / some** | `∀x Human(x) → Mortal(x)` |
-
-⚠️ **Argument order matters:** `Loves(tom, mary)` ≠ `Loves(mary, tom)`.
-
-⚠️ **Function ≠ predicate:** `fatherOf(x)` is a **term**; `Father(x,y)` is a **sentence**.
-
-**Model / interpretation:** map symbols → domain objects/relations; a **model** makes the KB true.
-
-## 3. NL → FOL & n-ary
-
-Quick map (from 8.2):
-
-| English habit | FOL habit |
+| English | Logic |
 | --- | --- |
-| Noun category | Unary predicate **or** reified type object |
-| Verb / relation | Predicate |
-| “Every / all / a (generic)” | often `∀` + `→` |
-| “Some / a (particular)” | often `∃` + `∧` |
+| and / but / however | `∧` |
+| or | `∨` |
+| either…or (not both) | XOR |
+| if…then | `→` |
+| neither…nor | `¬A ∧ ¬B` |
 
-**N-ary problem:** `PresidentOf(tom, jj, bkk)` as one fat predicate can’t share structure. **Reify** the situation/event (appointment / role holding) — same idea as OWL **n-ary ODP** (L11) and Ex1 `RecipeItem`.
+> :LiLightbulb: **“Someone / a” in a rule often means `∀` + `→`**, not `∃`.  
+> “If someone is 18, he can vote” → `∀x (Age18(x) → CanVote(x))`.  
+> “A ladybug is an insect” → `∀x (Ladybug(x) → Insect(x))`.
 
-> [!tip] Exam hinge for “Tom sells a car”
-> Decide whether you need an **event** individual (sale) vs a simple binary `Sells(tom, car1)`.
+| Pattern | FOL |
+| --- | --- |
+| There exists a student | `∃x Student(x)` |
+| There is a clever student | `∃x Student(x) ∧ Clever(x)` |
+| All students are clever | `∀x Student(x) → Clever(x)` |
+| Sam has no brother | `¬∃x Person(x) ∧ brotherOf(x,Sam)` |
 
 ---
 
-# UNIT II — LOGICAL INFERENCE — _L9_
+## 9 Logical inference (FOL)
 
 _Detail: [[9 - Logical Inference (FOL) — Modus Ponens & Chaining|9]]_
 
-## 4. Entailment & Horn
+### Entailment & procedure quality
 
-- **Entailment:** KB ⊨ α means α is true in **every** model of KB.
-- **Inference:** algorithm that tries to derive α (sound / complete questions matter).
+| Term | Meaning |
+| --- | --- |
+| **Entailment** `KB ⊨ α` | α true in **every** model of KB |
+| **Inference** `KB ⊢ α` | Procedure derives α |
+| **Sound** | derived ⇒ entailed |
+| **Complete** | entailed ⇒ derived |
 
-**Horn / definite clauses** — rules with ≤1 positive literal; engine-friendly.
+Declarative agent: **TELL** facts/rules, **ASK** what follows (vs hard-coded procedural agent).
 
-**Modus Ponens:** from `α` and `α → β` infer `β`.  
-**Generalized MP (GMP):** FOL version with **unification** (substitutions that make atoms match).
+### Normal forms (exam classify)
 
-## 5. Forward vs backward chaining
-
-| | Forward | Backward |
+| Form | Shape | Used by |
 | --- | --- | --- |
-| Direction | Facts → fire rules → more facts | Goal → subgoals → match facts |
-| Good for | Derive what’s true / SWRL-style materialize | Prove a specific query |
-| Risk | Can explode with many facts | Search tree; need care with loops |
+| **CNF** | AND of ORs | Resolution |
+| **DNF** | OR of ANDs | — |
+| **Horn** | ≤ **1** positive literal per clause | MP, FC/BC, SWRL-like |
 
-SWRL engines (e.g. Pellet) behave like **forward** materialization of rule heads onto the ontology.
+**Definite clause** = **exactly** 1 positive (⊂ Horn). Goal clause = 0 positives. Fact = single positive unit.
 
-## 6. FOL inference extras
+| Horn CNF | Reading |
+| --- | --- |
+| `¬A ∨ ¬B ∨ C` | `(A ∧ B) → C` |
+| `C` | Fact |
+| `¬A ∨ ¬B` | `(A ∧ B) → False` |
 
-- **Universal Instantiation (UI):** from `∀x P(x)` get `P(a)` for a ground `a`.
-- **Unification:** find θ such that `P(x)` and `P(a)` match.
-- **Functions + propositionalization:** naive grounding can be infinite (function nesting) — Herbrand / depth limits (know the **idea**, not a coding exam).
+### Inference rules you’ll name
+
+- **Modus Ponens:** α, α→β ⊢ β.  
+- **And-Elim / And-Intro.**  
+- **Resolution:** α∨β, ¬β∨γ ⊢ α∨γ (CNF world).  
+- **Universal Instantiation (UI):** from `∀x P(x)` get `P(a)` for ground `a`.  
+- **Unification:** find θ so two atoms match; watch **name clash** → standardize apart; prefer **MGU**.  
+- **Generalized MP (GMP):** FOL MP with unification on all premises.
+
+> :LiLightbulb: **MP / FC / BC are complete for Horn KBs** (not for arbitrary FOL). FOL entailment is **semidecidable** (may loop forever saying “no”).
+
+### Forward vs backward chaining
+
+| | **Forward (FC)** | **Backward (BC)** |
+| --- | --- | --- |
+| Start | Known facts | Query / goal |
+| Step | Fire rules whose premises hold → add head | Reduce goal to subgoals via rules |
+| Style | Data-driven | Goal-directed |
+| Risk | Many irrelevant facts | Search / loops |
+
+**Classic FC sketch:** facts `A`,`B`; rules `A∧B→L`, `B∧L→M`, `L∧M→P`, `P→Q` ⇒ derive `L,M,P,Q`.
+
+**Crime example (remember the chain):** Weapon from Missile; Sells(West,M1,Nono); Hostile(Nono); then Criminal(West).
+
+**With function symbols:** infinite ground terms → Herbrand: search by depth (constants, then one `FatherOf` wrap, …) and stop when proved.
 
 ---
 
-# UNIT III — SWRL — _L10_
+## 10 Ontology and inference rules (SWRL)
 
 _Detail: [[10 - Ontology and Inference Rules (SWRL)|10]]_
 
-## 7. Rules on top of OWL
+### What SWRL is
 
-**SWRL** = Semantic Web Rule Language: **Horn-like** rules over OWL predicates.
-
-```text
-IF  body atoms (∧)
-THEN head atoms
-```
-
-Example shape:
+**SWRL** = Semantic Web Rule Language — Horn-like rules over **OWL** classes, properties, individuals.
 
 ```text
-Person(?x) ∧ hasAge(?x, ?a) ∧ swrlb:greaterThan(?a, 100) → LongLivedPerson(?x)
+body atoms (^)  ->  head atoms
 ```
 
-🔑 **Use SWRL when** the knowledge is naturally “if these relations hold, assert that” and is awkward as a single class ≡.  
-🔑 **Use class ≡ when** you want the reasoner to **classify** by definition (sandwich types in Ex3).
+Example: `Animal(?x) ^ has_production(?x, Fetus) -> Mammal(?x)`.
 
-## 8. Writing & running rules
+| Purpose | Example |
+| --- | --- |
+| New **relation** | sibling + male → brother; parent + brother → uncle |
+| **Classification** | age > 100 → longlivedperson; hasPower Flight → flyer |
 
-Practical deck habits:
-- Enable a reasoner that supports SWRL (**Pellet** commonly).
-- Variables `?x`; same variable = same individual.
-- Built-ins (`swrlb:…`) for arithmetic/string compares.
-- After infer: check **inferred** property assertions / types (UI can hide them).
-- Chains of family relations often need **intermediate** rules (elder sibling before uncle, etc.).
+> :LiLightbulb: **Use `≡` when “matching this description means you *are* that class.”** Use **SWRL** when “if these triples hold, assert that” (multi-hop kinship, numeric compares) — and the target class/property **must already exist**.
 
-⚠️ SWRL typically **doesn’t do** arbitrary negation-as-failure / closed-world “else” like a programming `if`.
+### Protégé habits (this course)
+
+1. Reasoner = **Pellet** (SWRL).  
+2. Register ontology **prefix** (e.g. `mcu:`) before rules.  
+3. Literals: gender often needs `"Male"^^rdf:PlainLiteral`.  
+4. Materialize: **OWL+SWRL→Drools → Run Drools → Drools→OWL**, or stop/start Pellet.  
+5. Normal SPARQL misses inferred triples → **SNAP SPARQL** (or look at inferred UI).
+
+> :LiLightbulb: **Chain simple rules.** Elder brother needs: sibling symmetry → brother → age compare. One-way `hasSibling` Thor→Loki alone won’t put elderBrother on Loki.
+
+**Built-ins:** `swrlb:greaterThan` / `lessThan` / `equal`; strings `matches` / `contains`.
+
+> :LiLightbulb: **No NAF / “not hasCar”.** Under OWA, write what something **has**, not what it lacks.
+
+**MCU relation pattern (remember shapes):**
+
+| Head | Body idea |
+| --- | --- |
+| hasElderBrother | hasBrother + ages + `greaterThan` on other’s age |
+| hasTwin | hasSibling + equal ages |
+| hasUncle / Aunt | hasParent + hasBrother / hasSister |
+| hasGrandFather | hasParent + hasFather (or parent² + man) |
+| hasNephew / Niece | hasSibling + hasChild + gender |
 
 ---
 
-# UNIT IV — ONTOLOGY DESIGN PATTERNS — _L11_
+## 11 Ontology Design Patterns
 
 _Detail: [[11 - Ontology Design Patterns|11]]_
 
-## 9. ODP families
+### What / families
+
+**ODP** = reusable successful solution to a **recurrent** ontology design problem.
 
 | Family | Job |
 | --- | --- |
-| **Presentation** | Naming, annotations |
-| **Structural / Logical** | How to shape OWL (n-ary → class, etc.) |
-| **Architectural** | Modular organization |
-| **Reasoning** | Patterns that enable useful inferences |
-| **Correspondence** | Align / re-engineer |
-| **Lexico-syntactic** | Language ↔ pattern hints |
-| **Content (CP)** | Domain mini-ontologies with competency questions |
+| **Presentation** | Naming, `rdfs:label` / `comment` (no inference effect) |
+| **Structural — Logical** | How to say it in OWL (macros, **n-ary → situation**) |
+| **Structural — Architectural** | Overall modular shape |
+| **Reasoning** | Steer classification / inheritance goals |
+| **Correspondence** | Alignment (equiv/contain/overlap) or re-engineering |
+| **Content (CP)** | Small domain building blocks (≈2–10 classes) |
+| **Lexico-syntactic** | NL cues ↔ patterns (“X is a kind of Y”) |
 
-## 10. N-ary & content patterns
+> :LiLightbulb: **Logical ODP = verb-like “how to encode”.** **Content CP = noun-like “which domain brick”** (instantiates a Logical ODP).
 
-**N-ary relation → OWL:** introduce a **connector class** (situation / `RecipeItem` / award holding) + properties to participants — don’t fake multi-args as many binary edges without the link individual.
+### N-ary relation (must-know)
 
-**Content ODP reuse:** match **intent / competency questions** → select CP → specialize locally (music / award exercises in the deck).
+OWL properties are binary. For “Chad played drums in RHCP on Stadium Arcadium during …” create **`PlaySituation`** (or AwardReceipt / RecipeItem) + roles:
 
-```svg-prompt
-TITLE: nary_relation_reification
-LAYOUT: left "forbidden fat edge A—R—B—C"; right "A,B,C each linked to Situation/R node"
-LABEL: RecipeItem / AwardHolding / PersonRole
-SIZE: ~720x260
-```
+`personPlaying`, `playRole`, `inBand`, `forAlbum`, `recordingTime`.
+
+Separate binaries without the situation **don’t** tie the arguments together.
+
+### Content CP reuse
+
+**Catalogue cares about:** Intent, **Competency questions**, scenarios, elements, consequences…
+
+**Operations:** Import (don’t modify imported) · Specialize · Generalize · Compose · Expand.
+
+| Intent match | Action |
+| --- | --- |
+| Precise / redundant | **Import** |
+| Broader | Import + **specialize** |
+| Narrower | **Generalize** |
+| Partial | Partition + **compose** several CPs |
+
+**Music sketch:** song/recording → Information Realization; who played a role in a period → Time Indexed Person Role; add `Band`, `memberOf`, specialize `MusicianRole`.
+
+**Award exercise:** each table row → one **`AwardReceipt`** (n-ary); SPARQL filters on work / person / category / award+category.
+
+> :LiLightbulb: Ontology should cover **all and only** conceptualizations needed for its **competency questions**.
 
 ---
 
-# UNIT V — DESIGN FOR REASONERS — _L12.1_
+## 12.1 More on designing ontology
 
 _Detail: [[12.1 - More on designing ontology|12.1]]_
 
-## 11. Value partition & covering
+### Value partition + covering
 
-**Value partition:** quality split into disjoint values (e.g. spiciness: mild/medium/hot).
+**Value partition** = design pattern (not a built-in): exhaustive value classes.
 
-- **Disjoint:** values don’t overlap.
-- **Covering axiom:** parent ≡ union of children (every spiciness is one of them).
+1. Create partition class (e.g. `SpicinessValuePartition`)  
+2. Options as subclasses (Mild, Medium, Hot)  
+3. Make options **disjoint**  
+4. **Covering:** `Partition ≡ Hot or Medium or Mild` (Equivalent To)
 
-⚠️ Disjoint alone ≠ partition; covering alone ≠ disjoint.
-
-## 12. Defined classes, complement, role chains
-
-| Tool | Meaning |
+| Alone | Means |
 | --- | --- |
-| **Primitive** `⊑` | Necessary conditions only — reasoner won’t auto-classify into it |
-| **Defined** `≡` | Necessary **and** sufficient — matching individuals get the type |
-| **Complement** `not C` | Everything outside C (still OWA-sensitive when used with properties) |
-| **Property chain** | `hasFilling ∘ hasSpiciness → hasSpiciness` style — propagate along paths |
+| Disjoint | At most one |
+| Covering | At least one |
+| **Both** | Exactly one (true partition) |
 
-Pizza/burger labs: spicy via topping class vs nested restriction; `NoMeat…` needs more than “I didn’t assert meat.”
+Without covering, something can be “in the partition” but in **none** of the options.
 
----
+### Defined classes, spicy pizza, complement
 
-# UNIT VI — REASONING & DEBUGGING — _L12.2 + Ex13_
-
-_Detail: [[12.2 - Ontology Reasoning|12.2]] · Exercises [[../Exercises/13 - Exercise 2|Ex2]] · [[../Exercises/13 - Exercise 3|Ex3]]_
-
-## 13. What the reasoner does
-
-- **Classify** — place classes/individuals under defined classes
-- **Consistency** — detect impossible classes / individuals
-- **Infer** property values (via chains, inverses, SWRL, characteristics)
-
-**Inconsistent class:** cannot have any instance (e.g. subclass of two disjoint parents).
-
-## 14. Inconsistency patterns
-
-| Level | Typical cause | Example (Ex2 flavor) |
+| | **Primitive `⊑`** | **Defined `≡`** |
 | --- | --- | --- |
-| **Class** | Unsatisfiable ≡ / ⊑ clash | Wrong domain forces class into disjoint sibling |
-| **Instance** | Facts break axioms | Functional `hasTaste` + two tastes; `hasCheese` ← Sauce |
+| Conditions | Necessary only | Necessary **and** sufficient |
+| Reasoner | Won’t pull individuals in by matching alone | **Will** classify matching individuals |
 
-Other Ex2 hits to remember:
-- Range/domain violations
-- Cardinality (`exactly 1 Pork` but 2 pork fillers)
-- Asserted type that fails its ≡ (Power without Nut)
-- Dual types that can’t both hold given facts
+**SpicyPizza — two paths:**
 
-## 15. Defined classes & OWA (NoBeef)
+- Via `SpicyTopping ≡ hasSpiciness some Hot`, then pizza with `hasTopping some SpicyTopping`.  
+- Nested: `Pizza and (hasTopping some (PizzaTopping and (hasSpiciness some Hot)))`.
 
-Ex3-style checklist for each individual:
+**Complement (NoMeatBurger):** subclass Burger, disjoint MeatBurger, add `not MeatBurger`, convert to defined.
 
-1. Count fillers **by class** (Leaf vs Vegetable vs Meat vs Beef…).
-2. Only the **named property** counts (`hasCheese` ≠ cheese via `hasFilling`).
-3. For each defined class, every conjunct must hold (🟢/🔴 tables).
-4. **`not (hasFilling some Beef)`:** no beef on the sheet ≠ reasoner NoBeef under **OWA**.
+> :LiLightbulb: **Complement + OWA** — never asserting MeatBurger ≠ proven `not MeatBurger`. Same for Entity/`isEdible`: need `false` or axioms that force negation. Ex3 **NoBeef** is the same trap.
 
-> [!note] Do **not** answer `NoBeefSandwich` as inferred (usual OWL)
-> Need negation assertion or closure (`hasFilling only {…}`). Paper “looks beef-free” ≠ classified. See Ex3 callouts.
+### Role / property chains
 
-```svg-prompt
-TITLE: owa_missing_vs_negated
-LAYOUT: two panels
-LEFT: no beef triple → "?" (unknown)
-RIGHT: NegativePropertyAssertion or closure → proven not beef → NoBeef fires
-SIZE: ~780x240
+**Transitivity** = same property along a path. **Different** properties → **chain**:
+
+```text
+hasFilling o hasSpiciness  ⊑  hasSpiciness
 ```
 
+(Protégé: SuperProperty Of (Chain) on `hasSpiciness`.)
+
+Then AsianBurger with Chili filling that is Hot gets `hasSpiciness Hot` and can match `SpicyBurger` without asserting spiciness on the burger.
+
+> :LiLightbulb: Put quality on **ingredients**, lift with **chain + defined class** — don’t hand-tag every dish.
+
 ---
 
-# UNIT VII — SHACL — _L14_
+## 12.2 Ontology reasoning (debugging)
 
-_Detail: [[14 - SHACL Core (Ontology Validation)|14]]_
+_Detail: [[12.2 - Ontology Reasoning|12.2]] · Exercises Ex2 / Ex3_
 
-## 16. Shapes vs ontology
+### What the reasoner does
+
+- Deduce new knowledge  
+- Test subclass relations / build **inferred** hierarchy  
+- Consistency: can this class have any instances?  
+- Infer property values (inverses, characteristics, chains, SWRL)
+
+**Unsatisfiable class** → red / under **`Nothing`** in inferred hierarchy.
+
+### Protégé debug steps
+
+1. Open inferred class hierarchy view  
+2. **Start reasoner**  
+3. Inspect red / Nothing  
+4. Explain → fix axiom or assertion → re-run
+
+### Inconsistency patterns
+
+**Source 1 — disjoint parents:** `A ⊥ B`, `C ⊑ A`, `C ⊑ B` ⇒ C empty. Fix: drop disjoint or revise C.
+
+**Source 2 — domain conflict:** `hasTopping` Domain Pizza; IceCream ⊥ Pizza but uses `hasTopping` ⇒ IceCream unsatisfiable. Fix: revise domain / restriction / disjoint (know side-effects).
+
+| Level | Symptom | Causes (deck list) |
+| --- | --- | --- |
+| **Class** | Under Nothing | Disjoint supers; domain clash; range clash; restriction vs parent; functional OP to two disjoint classes |
+| **Instance** | Error on individual | In two disjoints; domain/range clash; **functional** with two fillers/objects; violates restrictions |
+
+### Ex2 / Ex3 exam skills (after midterm exercises)
+
+**Debug hunt (Ex2):** functional two tastes · wrong domain (`hasTaste` on vegetable) · wrong range (cheese/sauce mix-ups) · fails printed `≡` counts · dual types.
+
+**Inferred instances (Ex3):**
+
+1. Count fillers **by class**.  
+2. Only the **named** property counts (`hasFilling` cheese ≠ `hasCheese`).  
+3. Every conjunct of a defined class must hold.  
+4. Don’t list OWA-`not some` classes as inferred without closure/negation.
+
+> :LiLightbulb: **Always re-read the definitions on the exam sheet** — Ex2 vs Ex3 reuse names (Healthy, Veggie, Normal) with **different** axioms.
+
+---
+
+## 14 SHACL Core (validation)
+
+_Detail: [[14 - SHACL Core (Ontology Validation)|14]]_  
+Prof final: **understand** SHACL (need not write it).
+
+### Big picture
+
+```text
+Data graph + Shapes graph → Validator → Validation report
+```
 
 | | OWL reasoner | SHACL |
 | --- | --- | --- |
-| Question | What follows? Is it consistent? | Does data obey shapes? |
-| Failure | Unsatisfiable / inconsistent | Validation report (violations) |
-| Repairs data? | No | No — **report only** |
+| Asks | What follows? Consistent? | Does data obey shapes? |
+| Failure | Unsatisfiable / inconsistent | Report (`sh:conforms`, results) |
+| Repairs? | No | **No** — detect only |
 
-## 17. Core constraints
+> :LiLightbulb: OWL says what **can** be true. SHACL says what **must** be true for acceptance.
 
-- **Node shape** vs **property shape**; **focus node** vs **value node**
-- **Targets:** `targetClass`, `targetNode`, `targetSubjectsOf`, …
-- **Paths:** predicate or deeper path
-- Families: cardinality · datatype · class · nodeKind · min/max inclusive · pattern · `in` / `hasValue` · property pair (`equals`, `lessThan`) · logical (`and`/`or`/`not`) · severity
+### Anatomy to recognize
 
-⚠️ **Severity trap:** `sh:Warning` still appears in the report — know what your tooling treats as fail.
+| Term | Meaning |
+| --- | --- |
+| **Focus node** | Node currently checked |
+| **Value node** | Reached via `sh:path` |
+| **Node shape** | Constraints on focus (no path) |
+| **Property shape** | Constraints on values along **one** `sh:path` |
+| **Targets** | `targetClass`, `targetNode`, `targetSubjectsOf`, `targetObjectsOf` |
+
+Constraints on one shape are **AND**. Nested shapes can validate nodes outside the top target list.
+
+**Report fields:** `sh:conforms`; per result: `focusNode`, `resultPath`, `sourceConstraintComponent`, `value`, `resultSeverity`, message.
+
+> :LiLightbulb: **Severity trap** — in SHACL Core, **any** result (including Warning) can make `sh:conforms` false.
+
+### Constraint families (recognize)
+
+| Need | Params |
+| --- | --- |
+| Required / cardinality | `minCount`, `maxCount` |
+| Kind | `datatype`, `class`, `nodeKind` |
+| Bounds / pattern | `minInclusive`…, `pattern`, lengths |
+| Set / exact value | `in`, `hasValue` |
+| Compare two props | `equals`, `disjoint`, `lessThan`… |
+| Combine | `and`, `or`, `xone`, `not`, `node`, `property` |
+| No extras | `closed` + `ignoredProperties` |
+
+> :LiLightbulb: **Traps** — (1) datatype/pattern alone **don’t require** the property → add `minCount 1`. (2) `in`/`hasValue` = exact RDF terms. (3) `xsd:int` ≠ `xsd:integer`. (4) `hasValue` allows extras; `in` restricts every value. (5) report ≠ repair.
+
+**Course2 picture:** missing code→MinCount; credits 8→MaxInclusive; instructor not Teacher→Class; level Unknown→In.
 
 ---
 
-# UNIT VIII — EXAM KIT
+## Exam kit
 
-## 18. High-yield confusions
+### High-yield confusions
 
-| Don’t confuse | Remember |
+| Don’t mix | Remember |
 | --- | --- |
-| `⊑` vs `≡` | Only ≡ auto-classifies by definition |
-| `some` vs `only` | `only` allows **zero** fillers |
-| Functional vs InverseFunctional | At most one filler vs at most one subject |
-| OWA vs CWA | Missing ≠ false |
-| SWRL vs ≡ | Rules assert; definitions classify |
-| Chain vs transitive | Chain composes **different** properties |
-| OWL infer vs SHACL validate | Different failure modes |
-| `hasFilling` vs `hasCheese` | Property name is part of the meaning |
+| `∀∧` vs `∀→` / `∃→` vs `∃∧` | Pairing rule |
+| Function vs predicate | Term vs sentence |
+| `∀∃` vs `∃∀` | Order matters |
+| Horn vs arbitrary FOL | MP/FC/BC completeness |
+| `⊑` vs `≡` | Only ≡ auto-classifies |
+| `some` vs `only` | `only` allows zero fillers |
+| Functional vs InverseFunctional | ≤1 filler vs ≤1 subject |
+| Chain vs transitive | Different props vs same prop |
 | Disjoint vs covering | Partition needs both |
-| FOL function vs predicate | Term vs sentence |
+| SWRL vs `≡` | Assert vs define |
+| OWA vs CWA | Missing ≠ false |
+| Reasoner vs SHACL | Infer/consistency vs validate |
+| `hasFilling` vs `hasCheese` | Property identity (Ex3) |
 
-## 19. One-line recalls
+### One-line recalls
 
-- **FOL** — objects + predicates + ∀/∃.
-- **Horn / MP** — rule-friendly inference; SWRL lives here.
-- **Forward chaining** — data driven; **backward** — goal driven.
-- **ODP** — reusable modeling solution (n-ary!).
-- **Value partition** — disjoint + covering.
-- **Reasoner** — classify + consistency (+ SWRL if enabled).
-- **OWA** — “not listed” ≠ “not true.”
-- **SHACL** — shapes graph checks data graph; doesn’t repair.
+- **FOL** — objects + predicates + ∀/∃.  
+- **Horn** — ≤1 positive; engine-friendly.  
+- **FC / BC** — data-driven / goal-driven.  
+- **SWRL** — OWL Horn rules; Pellet; chain simples.  
+- **ODP** — reusable design; n-ary = situation class.  
+- **Value partition** — disjoint + covering.  
+- **Defined class** — ≡ necessary & sufficient.  
+- **OWA** — not listed ≠ not true.  
+- **SHACL** — shapes check data; report only.
 
-## 20. Short drill
+### Short drill
 
-1. Why won’t a reasoner put `mixvegsandwich` in `NoBeefSandwich` with only positive veg fillings?
-2. `HealthySandwich ≡ … max 1 Pork …` and individual has `roast_pork` and `braised_pork`. What happens?
-3. When do you reify instead of one n-ary predicate?
-4. Name one thing SHACL can flag that “consistent OWL” might still allow.
-5. Translate: “Every student who passes KE is happy” into FOL shape (predicates of your choice).
+1. Translate “Every student who passes KE is happy.”  
+2. Why won’t mixveg go into NoBeef with only veg fillers asserted?  
+3. When reify instead of one n-ary predicate?  
+4. Functional `hasTaste` + two tastes — class or instance error?  
+5. Name one SHACL issue a consistent OWL KB can still allow.  
+6. Coffee & Alcoholic as siblings under Beverage — what’s wrong? _(Tips / design analysis)_
 
 <details>
 <summary>Answers</summary>
 
-1. **OWA** — missing beef ≠ `not (hasFilling some Beef)` without closure/negation.
-2. **Instance inconsistency** (or fails ≡) — two Pork fillers vs max 1.
-3. When the relation needs an **identity** (time, role, quantity, participants) shared across links — ODP n-ary / event.
-4. e.g. missing required property, wrong datatype, cardinality, regex — closed-ish constraints on data.
-5. `∀x (Student(x) ∧ Passes(x, KE) → Happy(x))` (or equivalent).
+1. `∀x (Student(x) ∧ Passes(x,KE) → Happy(x))`  
+2. OWA — missing beef ≠ `not (hasFilling some Beef)`  
+3. When the relation needs identity (time, role, quantity, shared participants)  
+4. **Instance**-level inconsistency  
+5. Missing required property / wrong datatype / cardinality / pattern  
+6. Siblings must share generality / same cut (Tips)
 
 </details>
 
----
+### Revision order
 
-## 📍 Reverse Index
-
-| Lecture / artifact | Go to |
-| --- | --- |
-| L8.1 FOL | §1–2 · [[8.1 - First-Order Logic (FOL)\|8.1]] |
-| L8.2 NL→FOL | §3 · [[8.2 - First-Order Logic II - Natural Language → FOL\|8.2]] |
-| L9 Inference | §4–6 · [[9 - Logical Inference (FOL) — Modus Ponens & Chaining\|9]] |
-| L10 SWRL | §7–8 · [[10 - Ontology and Inference Rules (SWRL)\|10]] |
-| L11 ODP | §9–10 · [[11 - Ontology Design Patterns\|11]] |
-| L12.1 Design | §11–12 · [[12.1 - More on designing ontology\|12.1]] |
-| L12.2 Reasoning | §13–14 · [[12.2 - Ontology Reasoning\|12.2]] |
-| Ex13.2 errors | §14 · [[../Exercises/13 - Exercise 2\|Ex2]] |
-| Ex13.3 inferred | §15 · [[../Exercises/13 - Exercise 3\|Ex3]] |
-| L14 SHACL | §16–17 · [[14 - SHACL Core (Ontology Validation)\|14]] |
-| Midterm OWL/SPARQL | [[../../Before Midterm/Lectures/Pro Max\|Pro Max]] |
-
----
-
-## 🎯 Revision Order
-
-1. §0 pipeline + three laws  
-2. FOL §1–3 (one NL→FOL page)  
-3. Inference §4–5 (Horn, FC/BC) + SWRL §7–8  
-4. Design §11–12 + ODP n-ary §10  
-5. Reasoning §13–15 with Ex2/Ex3 tables open  
-6. SHACL §16–17 cheat sheet in [[14 - SHACL Core (Ontology Validation)|14]]  
-7. Exam kit §18–20  
-
-> [!todo] Optional SVG assets
-> Save under `After Midterm/Assets/X1/` when drawn: `ke_after_midterm_pipeline.svg`, `nary_relation_reification.svg`, `owa_missing_vs_negated.svg`.
+1. §8.1 quantifiers + pairing + OWA assumptions  
+2. §8.2 NL→FOL + n-ary reification  
+3. §9 Horn / MP / FC–BC (+ one FC trace)  
+4. §10 SWRL habits + chain rules  
+5. §11 n-ary + CP match table  
+6. §12.1 partition, ≡, chain, OWA complement  
+7. §12.2 debug sources + Ex2/Ex3 method  
+8. §14 report reading + traps  
+9. [[X2 - Final Exam Kit (6 Questions)|X2]] for the 6-question exam shape

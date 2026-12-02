@@ -1,0 +1,57 @@
+<svg width="100%" viewBox="0 0 900 270" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three exam laws</title>
+<desc>Three panels: OWA missing vs negation, SubClassOf vs EquivalentTo, Reasoner vs SHACL.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Panel 1 OWA -->
+<rect x="16" y="16" width="280" height="200" rx="12" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.75"/>
+<rect x="16" y="16" width="6" height="200" rx="3" fill="rgb(45,85,140)"/>
+<text x="36" y="42" font-size="15" font-weight="700" fill="rgb(28,62,105)">1. OWA</text>
+<rect x="36" y="58" width="110" height="88" rx="8" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.6"/>
+<text x="91" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(28,62,105)">Missing fact</text>
+<text x="91" y="108" text-anchor="middle" font-size="28" font-weight="700" fill="rgb(176,120,24)">?</text>
+<text x="91" y="132" text-anchor="middle" font-size="11" fill="rgb(80,80,80)">not asserted</text>
+<rect x="162" y="58" width="116" height="88" rx="8" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="220" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">Negation / close</text>
+<text x="220" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="rgb(15,110,86)">OK</text>
+<text x="220" y="132" text-anchor="middle" font-size="11" fill="rgb(8,80,65)">proven false</text>
+<text x="36" y="174" font-size="12" fill="rgb(28,62,105)">not asserted != proven false</text>
+<text x="36" y="196" font-size="11" fill="rgb(80,80,80)">need closure or negation</text>
+
+<!-- Panel 2 EquivalentTo -->
+<rect x="310" y="16" width="280" height="200" rx="12" fill="rgb(238,237,254)" stroke="rgb(83,74,183)" stroke-width="0.75"/>
+<rect x="310" y="16" width="6" height="200" rx="3" fill="rgb(83,74,183)"/>
+<text x="330" y="42" font-size="15" font-weight="700" fill="rgb(60,52,137)">2. Only EquivalentTo</text>
+<rect x="330" y="58" width="110" height="88" rx="8" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.6"/>
+<text x="385" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">SubClassOf</text>
+<text x="385" y="104" text-anchor="middle" font-size="11" fill="rgb(80,80,80)">necessary only</text>
+<text x="385" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="rgb(153,60,29)">no auto-type</text>
+<rect x="456" y="58" width="116" height="88" rx="8" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="514" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">EquivalentTo</text>
+<text x="514" y="104" text-anchor="middle" font-size="11" fill="rgb(8,80,65)">nec. + sufficient</text>
+<text x="514" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="rgb(15,110,86)">pulls into class</text>
+<text x="330" y="174" font-size="12" fill="rgb(60,52,137)">Matching fillers get the class</text>
+<text x="330" y="196" font-size="11" fill="rgb(80,80,80)">only with EquivalentTo</text>
+
+<!-- Panel 3 Reasoner vs SHACL -->
+<rect x="604" y="16" width="280" height="200" rx="12" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.75"/>
+<rect x="604" y="16" width="6" height="200" rx="3" fill="rgb(176,120,24)"/>
+<text x="624" y="42" font-size="15" font-weight="700" fill="rgb(120,78,10)">3. Reasoner != SHACL</text>
+<rect x="624" y="58" width="110" height="88" rx="8" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.6"/>
+<text x="679" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(28,62,105)">Reasoner</text>
+<text x="679" y="104" text-anchor="middle" font-size="11" fill="rgb(28,62,105)">classify</text>
+<text x="679" y="124" text-anchor="middle" font-size="11" fill="rgb(28,62,105)">+ consistency</text>
+<rect x="750" y="58" width="116" height="88" rx="8" fill="rgb(238,237,254)" stroke="rgb(83,74,183)" stroke-width="0.6"/>
+<text x="808" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">SHACL</text>
+<text x="808" y="104" text-anchor="middle" font-size="11" fill="rgb(60,52,137)">shapes + report</text>
+<text x="808" y="124" text-anchor="middle" font-size="11" fill="rgb(60,52,137)">validate data</text>
+<text x="624" y="174" font-size="12" fill="rgb(120,78,10)">Different jobs, different fails</text>
+<text x="624" y="196" font-size="11" fill="rgb(80,80,80)">neither repairs your graph</text>
+
+<rect x="16" y="230" width="868" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="450" y="249" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">Three laws: OWA, only EquivalentTo classifies, reasoner != SHACL</text>
+</svg>

@@ -5,13 +5,13 @@
 
 Paper answer key: find inconsistencies / modeling mistakes. Screenshots of the sheet:
 
-![[Screenshot 2026-11-30 at 16.23.11.png]]
+![[13/ex2_sol_sheet_1.png]]
 
-![[Screenshot 2026-11-30 at 16.28.55.png]]
+![[13/ex2_sol_sheet_2.png]]
 
-![[Screenshot 2026-11-30 at 16.29.37.png]]
+![[13/ex2_sol_sheet_3.png]]
 
-![[Screenshot 2026-11-30 at 16.30.01.png]]
+![[13/ex2_sol_sheet_4.png]]
 
 ---
 

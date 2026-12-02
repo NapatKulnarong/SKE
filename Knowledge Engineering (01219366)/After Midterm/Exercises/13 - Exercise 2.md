@@ -87,9 +87,9 @@ owl:Thing
 
 ## Page 2 — Defined classes + individual facts
 
-![[Screenshot 2026-11-30 at 16.44.00.png]]
+![[13/ex2_defined_classes.png]]
 
-![[Screenshot 2026-11-30 at 16.44.19.png]]
+![[13/ex2_individual_facts.png]]
 
 ---
 

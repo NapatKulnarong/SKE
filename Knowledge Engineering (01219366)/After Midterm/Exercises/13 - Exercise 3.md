@@ -11,15 +11,15 @@
 
 ## Schema + definitions
 
-![[Screenshot 2026-11-30 at 17.39.12.png]]
+![[13/ex3_schema_hierarchy.png]]
 
-![[Screenshot 2026-11-30 at 17.39.25.png]]
+![[13/ex3_defined_classes.png]]
 
 ---
 
 ## Individual facts
 
-![[Screenshot 2026-11-30 at 17.39.57.png]]
+![[13/ex3_individual_facts.png]]
 
 ---
 
@@ -31,8 +31,8 @@ For **each** individual above, list which of these it is **inferred** into (can 
 
 > [!tip] Before you start
 >
-> 1. Count fillings by **class** (LeafVegetable vs Vegetable vs Meat vs Beef…).  
-> 2. `hasCheese` / `hasSauce` only count if asserted on those properties — cheese used as `hasFilling` does **not** satisfy `hasCheese some Cheese`.  
+> 1. Count fillings by **class** (LeafVegetable vs Vegetable vs Meat vs Beef…).
+> 2. `hasCheese` / `hasSauce` only count if asserted on those properties — cheese used as `hasFilling` does **not** satisfy `hasCheese some Cheese`.
 > 3. **`NoBeefSandwich`** uses `not (hasFilling some Beef)` → under **OWA**, missing beef ≠ proven “no beef.” Mark carefully what a reasoner actually infers vs what looks true on paper.
 
 | Sandwich        | Cheese      | Meat                | Nut      | Sauce      | Vegetable             |
@@ -136,7 +136,7 @@ For **each** individual above, list which of these it is **inferred** into (can 
 
 **Inferred:** `HealthySandwich`
 **NoBeef (paper):** ==🟢yes==  
-*(Veggie fails: only 3 Vegetable)*
+_(Veggie fails: only 3 Vegetable)_
 
 ---
 
@@ -180,7 +180,7 @@ For **each** individual above, list which of these it is **inferred** into (can 
 
 **Inferred:** `PowerSandwich`
 **NoBeef (paper):** ==🔴no==  
-*(Healthy: 2 Pork > max 1)*
+_(Healthy: 2 Pork > max 1)_
 
 ---
 
@@ -203,7 +203,7 @@ For **each** individual above, list which of these it is **inferred** into (can 
 
 **Inferred:** `PowerSandwich`
 **NoBeef (paper):** ==🔴no==  
-*(`hasFilling` cheese ≠ `hasCheese some Cheese`)*
+_(`hasFilling` cheese ≠ `hasCheese some Cheese`)_
 
 ---
 
@@ -267,7 +267,7 @@ For **each** individual above, list which of these it is **inferred** into (can 
 
 **Inferred:** `ValueSandwich`
 **NoBeef (paper):** ==🟢yes==  
-*(Veggie: Veg = 3 < 4 · Normal: no Sauce)*
+_(Veggie: Veg = 3 < 4 · Normal: no Sauce)_
 
 ---
 
@@ -339,8 +339,8 @@ For **each** individual above, list which of these it is **inferred** into (can 
 >
 > `≡` only defines the meaning. Classification still needs **proof** of `not (hasFilling some Beef)`. That becomes provable if you also have e.g.:
 >
-> - a **negative** assertion: this sandwich does **not** have beef, or  
-> - a **closure**: `hasFilling only {…listed fillers…}` (nothing else is possible)  
+> - a **negative** assertion: this sandwich does **not** have beef, or
+> - a **closure**: `hasFilling only {…listed fillers…}` (nothing else is possible)
 >
 > Then the reasoner can infer `NoBeefSandwich`.
 

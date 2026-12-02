@@ -1,0 +1,59 @@
+<svg width="100%" viewBox="0 0 820 290" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>N-ary RecipeItem reification</title>
+<desc>Broken single float on Recipe versus RecipeItem hub linking Product and quantity.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- LEFT broken -->
+<rect x="14" y="14" width="360" height="220" rx="12" fill="rgb(250,236,231)" stroke="rgb(153,60,29)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="220" rx="3" fill="rgb(153,60,29)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(133,50,22)">BROKEN: one float on Recipe</text>
+
+<rect x="70" y="70" width="100" height="40" rx="8" fill="rgb(252,252,251)" stroke="rgb(153,60,29)" stroke-width="0.7"/>
+<text x="120" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(133,50,22)">Recipe</text>
+
+<line x1="172" y1="90" x2="248" y2="90" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="210" y="78" text-anchor="middle" font-size="11" font-style="italic" fill="rgb(80,80,80)">hasQuantity</text>
+
+<rect x="250" y="70" width="90" height="40" rx="8" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.7"/>
+<text x="295" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(120,78,10)">float</text>
+
+<text x="34" y="150" font-size="12" fill="rgb(133,50,22)">Cannot say amount per ingredient</text>
+<text x="34" y="172" font-size="12" fill="rgb(133,50,22)">OWL properties are binary</text>
+<text x="34" y="204" font-size="12" font-weight="600" fill="rgb(153,60,29)">one float fails the n-ary row</text>
+
+<!-- RIGHT fix -->
+<rect x="394" y="14" width="412" height="220" rx="12" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.75"/>
+<rect x="394" y="14" width="6" height="220" rx="3" fill="rgb(15,110,86)"/>
+<text x="414" y="40" font-size="15" font-weight="700" fill="rgb(8,80,65)">FIX: reify with RecipeItem</text>
+
+<rect x="430" y="64" width="90" height="36" rx="8" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.7"/>
+<text x="475" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(8,80,65)">Recipe</text>
+
+<line x1="522" y1="82" x2="580" y2="82" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="551" y="70" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(80,80,80)">hasRecipeItem</text>
+
+<rect x="582" y="58" width="110" height="48" rx="8" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.8"/>
+<text x="637" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(28,62,105)">RecipeItem</text>
+<text x="637" y="96" text-anchor="middle" font-size="10" fill="rgb(45,85,140)">hub (not under Recipe)</text>
+
+<line x1="637" y1="106" x2="520" y2="150" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<line x1="637" y1="106" x2="740" y2="150" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="555" y="128" font-size="10" font-style="italic" fill="rgb(80,80,80)">itemProduct</text>
+<text x="700" y="128" font-size="10" font-style="italic" fill="rgb(80,80,80)">hasQuantity</text>
+
+<rect x="470" y="152" width="100" height="36" rx="8" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.7"/>
+<text x="520" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(8,80,65)">Product</text>
+
+<rect x="700" y="152" width="90" height="36" rx="8" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.7"/>
+<text x="745" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(120,78,10)">float</text>
+<text x="745" y="182" text-anchor="middle" font-size="10" fill="rgb(120,78,10)">exactly 1</text>
+
+<text x="414" y="214" font-size="12" fill="rgb(8,80,65)">Amount per product via the hub</text>
+
+<rect x="14" y="250" width="792" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="410" y="269" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">One float on Recipe fails; RecipeItem reifies amount per product</text>
+</svg>

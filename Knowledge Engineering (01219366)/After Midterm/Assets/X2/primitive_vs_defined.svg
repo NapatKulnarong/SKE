@@ -1,0 +1,50 @@
+<svg width="100%" viewBox="0 0 780 250" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Primitive vs defined class</title>
+<desc>SubClassOf is necessary only; EquivalentTo is necessary and sufficient and classifies individuals.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- LEFT primitive -->
+<rect x="14" y="14" width="366" height="186" rx="12" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="186" rx="3" fill="rgb(176,120,24)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(120,78,10)">Primitive: SubClassOf</text>
+<text x="34" y="64" font-size="13" fill="rgb(120,78,10)">Necessary conditions only</text>
+
+<rect x="34" y="80" width="150" height="56" rx="8" fill="rgb(252,252,251)" stroke="rgb(176,120,24)" stroke-width="0.6"/>
+<text x="109" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(120,78,10)">Individual matches</text>
+<text x="109" y="122" text-anchor="middle" font-size="12" fill="rgb(80,80,80)">fillers / restrictions</text>
+
+<line x1="186" y1="108" x2="230" y2="108" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+
+<rect x="232" y="80" width="130" height="56" rx="8" fill="rgb(250,236,231)" stroke="rgb(153,60,29)" stroke-width="0.7"/>
+<text x="297" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="rgb(133,50,22)">NOT auto-typed</text>
+<text x="297" y="122" text-anchor="middle" font-size="11" fill="rgb(153,60,29)">stays outside class</text>
+
+<text x="34" y="172" font-size="12" fill="rgb(80,80,80)">If C SubClassOf D: members of C are in D,</text>
+<text x="34" y="190" font-size="12" fill="rgb(80,80,80)">but matching D does not imply C.</text>
+
+<!-- RIGHT defined -->
+<rect x="400" y="14" width="366" height="186" rx="12" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.75"/>
+<rect x="400" y="14" width="6" height="186" rx="3" fill="rgb(15,110,86)"/>
+<text x="420" y="40" font-size="15" font-weight="700" fill="rgb(8,80,65)">Defined: EquivalentTo</text>
+<text x="420" y="64" font-size="13" fill="rgb(8,80,65)">Necessary and sufficient</text>
+
+<rect x="420" y="80" width="150" height="56" rx="8" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="495" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">Individual matches</text>
+<text x="495" y="122" text-anchor="middle" font-size="12" fill="rgb(80,80,80)">Meat + price &gt; 200</text>
+
+<line x1="572" y1="108" x2="616" y2="108" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+
+<rect x="618" y="80" width="130" height="56" rx="8" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.7"/>
+<text x="683" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="rgb(28,62,105)">Gets the class</text>
+<text x="683" y="122" text-anchor="middle" font-size="11" fill="rgb(45,85,140)">ExpensiveMeat</text>
+
+<text x="420" y="172" font-size="12" fill="rgb(8,80,65)">ExpensiveMeat EquivalentTo</text>
+<text x="420" y="190" font-size="12" fill="rgb(8,80,65)">Meat and hasPrice &gt; 200</text>
+
+<rect x="14" y="214" width="752" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="390" y="233" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">Only EquivalentTo pulls individuals into the named class</text>
+</svg>

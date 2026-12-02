@@ -1,0 +1,56 @@
+<svg width="100%" viewBox="0 0 820 250" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Property chain vs transitive</title>
+<desc>Transitive reuses one property along a path; chain composes different properties.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- LEFT transitive -->
+<rect x="14" y="14" width="386" height="186" rx="12" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="186" rx="3" fill="rgb(45,85,140)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(28,62,105)">Transitive: same property P</text>
+
+<circle cx="80" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.7"/>
+<text x="80" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(28,62,105)">a</text>
+<line x1="104" y1="100" x2="168" y2="100" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="136" y="88" text-anchor="middle" font-size="11" font-style="italic" fill="rgb(45,85,140)">P</text>
+
+<circle cx="192" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.7"/>
+<text x="192" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(28,62,105)">b</text>
+<line x1="216" y1="100" x2="280" y2="100" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="248" y="88" text-anchor="middle" font-size="11" font-style="italic" fill="rgb(45,85,140)">P</text>
+
+<circle cx="304" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.7"/>
+<text x="304" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(28,62,105)">c</text>
+
+<path d="M80 124 C80 168, 304 168, 304 124" fill="none" stroke="rgb(15,110,86)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead)"/>
+<text x="192" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">infer a P c</text>
+<text x="34" y="64" font-size="12" fill="rgb(45,85,140)">e.g. hasAncestor</text>
+
+<!-- RIGHT chain -->
+<rect x="420" y="14" width="386" height="186" rx="12" fill="rgb(238,237,254)" stroke="rgb(83,74,183)" stroke-width="0.75"/>
+<rect x="420" y="14" width="6" height="186" rx="3" fill="rgb(83,74,183)"/>
+<text x="440" y="40" font-size="15" font-weight="700" fill="rgb(60,52,137)">Chain: different properties</text>
+<text x="440" y="64" font-size="12" fill="rgb(83,74,183)">OWL axiom (not SWRL)</text>
+
+<circle cx="490" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.7"/>
+<text x="490" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">burger</text>
+<line x1="514" y1="100" x2="578" y2="100" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="546" y="86" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(83,74,183)">hasFilling</text>
+
+<circle cx="604" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.7"/>
+<text x="604" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">filling</text>
+<line x1="628" y1="100" x2="692" y2="100" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="660" y="86" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(83,74,183)">hasSpiciness</text>
+
+<circle cx="716" cy="100" r="22" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.7"/>
+<text x="716" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">level</text>
+
+<path d="M490 124 C490 168, 716 168, 716 124" fill="none" stroke="rgb(15,110,86)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead)"/>
+<text x="603" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="rgb(8,80,65)">burger hasSpiciness level</text>
+
+<rect x="14" y="214" width="792" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="410" y="233" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">Transitive = same property; chain composes different properties</text>
+</svg>
