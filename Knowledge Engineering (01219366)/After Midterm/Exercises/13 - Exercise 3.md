@@ -391,68 +391,46 @@ Classification is **entailment**, not “looks true on the sheet.”
 
 **Definition**
 
-\[
-\texttt{NoBeefSandwich} \equiv \texttt{Sandwich} \sqcap \neg(\exists\,\texttt{hasFilling}.\texttt{Beef})
-\]
+$$
+\text{NoBeefSandwich} \equiv \text{Sandwich} \sqcap \neg(\exists\,\text{hasFilling}.\text{Beef})
+$$
 
-So \(x\) is classified as NoBeef only if the KB **entails**:
+So $x$ is classified as NoBeef only if the KB **entails**:
 
-\[
-\mathcal{K} \models \texttt{Sandwich}(x) \;\land\; \neg\exists y\,(\texttt{hasFilling}(x,y) \land \texttt{Beef}(y))
-\]
+$$
+K \models \text{Sandwich}(x) \;\land\; \neg\exists y\,(\text{hasFilling}(x,y) \land \text{Beef}(y))
+$$
 
 **What you actually asserted** (e.g. `mixvegsandwich`)
 
-\[
-\texttt{hasFilling}(x, \texttt{lettuce}),\;
-\texttt{hasFilling}(x, \texttt{tomato}),\; \ldots
-\]
+$$
+\text{hasFilling}(x,\text{lettuce}),\;
+\text{hasFilling}(x,\text{tomato}),\; \ldots
+$$
 
 No beef triples. Under **OWA**, that only means:
 
-\[
+$$
 \text{“we do not know a beef filler”}
-\quad\not\Rightarrow\quad
+\;\not\Rightarrow\;
 \text{“there is no beef filler”}
-\]
+$$
 
-Formally: there still exist models of \(\mathcal{K}\) where some unknown \(y\) is beef and \(\texttt{hasFilling}(x,y)\). In those models the \(\neg\exists\) fails. Entailment requires the formula in **every** model, so:
+Formally: there still exist models of $K$ where some unknown $y$ is beef and $\text{hasFilling}(x,y)$. In those models the $\neg\exists$ fails. Entailment requires the formula in **every** model, so:
 
-\[
-\mathcal{K} \not\models \neg\exists y\,(\texttt{hasFilling}(x,y) \land \texttt{Beef}(y))
-\]
+$$
+K \not\models \neg\exists y\,(\text{hasFilling}(x,y) \land \text{Beef}(y))
+$$
 
-Hence HermiT/Pellet will **not** put \(x\) in NoBeef.
+Hence HermiT/Pellet will **not** put $x$ in NoBeef.
 
 **When math would force it**
 
 You need axioms that kill every model with a beef filler, e.g.:
 
-- negative: \(\neg\texttt{hasFilling}(x,b)\) for all beef \(b\), or
-- closure: \(\texttt{hasFilling}(x) \sqsubseteq \{v_1,\ldots,v_n\}\) with no beef in that set
+- negative: $\neg\text{hasFilling}(x,b)$ for all beef $b$, or
+- closure: $\text{hasFilling}(x) \sqsubseteq \{v_1,\ldots,v_n\}$ with no beef in that set
 
-Then every model satisfies \(\neg\exists\ldots\texttt{Beef}\), so entailment holds and NoBeef appears.
+Then every model satisfies $\neg\exists\ldots\text{Beef}$, so entailment holds and NoBeef appears.
 
-**One line:** missing evidence ≠ proof of \(\neg\exists\); OWL only classifies what is true in **all** models.
-
-Drink
-
-- Tea
-- Coffee
-- Milk
-- ExpensiveDrink equi any drinks hasPrice > 100 baht
-
-### Individuals (instances)
-
-| Individual  | Asserted type | Facts          |
-| ----------- | ------------- | -------------- |
-| `latte1`    | `Coffee`      | `hasPrice 180` |
-| `espresso1` | `Coffee`      | `hasPrice 65`  |
-| `matcha1`   | `Tea`         | `hasPrice 160` |
-
-A. ExpensiveDrink ⊑ Drink and (hasPrice some xsd:float[> 150]) (manual)
-
-B. ExpensiveDrink ≡ Drink and (hasPrice some xsd:float[> 150]) (auto-add)
-
-- latte1
-- matcha1
+**One line:** missing evidence ≠ proof of $\neg\exists$; OWL only classifies what is true in **all** models.
