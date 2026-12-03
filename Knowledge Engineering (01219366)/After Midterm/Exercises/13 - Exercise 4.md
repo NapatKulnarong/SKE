@@ -23,11 +23,11 @@ Restaurant
        SmallRestaurant | MediumRestaurant | LargeRestaurant
 ```
 
-| Cut | Pattern |
-| --- | --- |
+| Cut          | Pattern                                                                                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Service type | Value partition: disjoint + covering under `ServiceTypeRestaurant` **or** three disjoint subclasses of `Restaurant` if every restaurant has exactly one service type |
-| Ethnic | **Not** covering — some restaurants are not ethnic (`Restaurant` and not `EthnicRestaurant`) |
-| Size | Defined from data property `numberOfSeats` |
+| Ethnic       | **Not** covering — some restaurants are not ethnic (`Restaurant` and not `EthnicRestaurant`)                                                                         |
+| Size         | Defined from data property `numberOfSeats`                                                                                                                           |
 
 **Size (paste Equivalent To)**
 
@@ -70,16 +70,61 @@ Person
 | Sous chef age &gt; 35                  | `SousChef ⊑ age some xsd:integer[> 35]` (or defined ≡)                                               |
 | Exactly 1 executive chef / restaurant  | `Restaurant ⊑ hasExecutiveChef exactly 1 ExecutiveChef` (+ functional inverse if useful)             |
 | Chef works in only one restaurant      | `worksAt` Functional on `Chef` (or `Chef ⊑ worksAt exactly 1 Restaurant`)                            |
-| Wait-staff: many restaurants / shifts  | Use `Shift` + `hasWaitStaff` (below); not a Functional chef-style `worksAt` alone                     |
+| Wait-staff: many restaurants / shifts  | Use `Shift` + `hasWaitStaff` (below); not a Functional chef-style `worksAt` alone                    |
 | Wait-staff nationality = hotel country | property chain / restriction: wait-staff `hasNationality` same as `Restaurant → inHotel → inCountry` |
 
 ### Wait-staff shift (n-ary via `Shift`)
 
+OWL properties are only **binary**: one subject → one object. That is fine for chefs:
+
+```text
+worksAt(AnnChef, RestaurantA) ← 2 places; enough if they only ever work there
+```
+
+Wait-staff facts need **more than 2 places in one fact**, e.g.:
+
+> On **Mon lunch**, **Restaurant A** is staffed by **Ann** and **Bob**.
+
+| Piece        | Role in the fact |
+| ------------ | ---------------- |
+| Mon lunch    | which time slot  |
+| Restaurant A | where            |
+| Ann, Bob     | who              |
+
+That is **3+ arguments for one row** → **n-ary**. You cannot stuff “Mon lunch + Restaurant A + Ann” into a single `worksAt(Ann, RestaurantA)` without losing the slot (and you cannot hang “max 5 wait-staff on a small restaurant’s shift” on the person).
+
+**Fix:** turn the **row** into an individual (the hub), then hang binary links off it:
+
+```text
+Spreadsheet row                          OWL
+─────────────────                        ─────────────────────────────
+Mon lunch | RestA | Ann, Bob     →       Shift_s1  (the hub individual)
+                                         Shift_s1 atRestaurant RestA
+                                         Shift_s1 hasWaitStaff Ann
+                                         Shift_s1 hasWaitStaff Bob
+```
+
+Same pattern as `RecipeItem` (recipe + ingredient + quantity) or `AwardReceipt` (person + award + year): **one fact, many columns → one hub class**.
+
 ```text
 Shift
-  atRestaurant → Restaurant   (Functional)
-  hasWaitStaff → WaitStaff    (many)
+  atRestaurant → Restaurant   (Functional)  D: Shift, R: Restaurant
+  hasWaitStaff → WaitStaff    (many)        D: Shift, R: WaitStaff
+
+
+# mental path: Restaurant --> Shift --> Staff  (Shift = bridge)
+# OWL arrows: both leave Shift (hub), not Restaurant
 ```
+
+![[13/ex4_shift_bridge.svg|680]]
+
+| Role | In the model |
+| --- | --- |
+| which slot | the `Shift` individual itself (Mon lunch) |
+| where | 1 `Restaurant` via `atRestaurant` (Functional) |
+| who | 1+ `WaitStaff` via `hasWaitStaff` (many) |
+
+One fact = **1 Shift + 1 Restaurant + N WaitStaff**. Each OWL edge is still binary; the n-ary part is that they share one hub.
 
 One `Shift` = one restaurant + one time slot. Same wait-staff on several shifts covers multi-restaurant work.
 
@@ -101,6 +146,10 @@ LargeRestaurantShift  ⊑ hasWaitStaff min 13 WaitStaff
 4. **Tie shift size to restaurant size** (pick one):
    - Defined: e.g. `SmallRestaurantShift ≡ Shift and (atRestaurant some SmallRestaurant)`, or  
    - Assert the shift’s type by hand when you create individuals.
+
+![[13/ex4_small_resta_two_shifts.svg|680]]
+
+Concrete: **RestA** is `SmallRestaurant` with **2** shifts (`Shift_s1`, `Shift_s2`). Each is a `SmallRestaurantShift`, so **each** must obey `hasWaitStaff max 5` on its own (not 5 total for the whole day).
 
 Wait-staff at multiple restaurants: same person on **several** `Shift` individuals (do **not** make wait-staff `worksAt` Functional). Chefs keep Functional `worksAt`.
 

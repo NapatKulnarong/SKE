@@ -499,6 +499,13 @@ GraduateStudent ≡ Student
   and (hasStudyLevel value Master or hasStudyLevel value Doctoral)
 ```
 
+> [!tip] Keep `value` here; do not swap to `some` / `only`
+> `Master` and `Doctoral` are **individuals** (EducationLevel instances), not classes.
+> - **value**: named individual → `hasStudyLevel value Master` ✓
+> - **some**: needs a **class** → `hasStudyLevel some Master` ✗
+> - **only**: also needs a class; under OWA it does not force them to *have* Master/Doctoral
+> `some ({Master})` equals `value Master`, just uglier. Stick with `value`.
+
 **With intermediates** (reuse in 3.10):
 
 ```text
@@ -525,7 +532,7 @@ MasterStudent ≡ Student
 **Answer (best):** property chain on `isMemberOf` (Protégé: SuperProperty Of (Chain)):
 
 ```text
-isWorkingUnder ○ isSubAgencyOf  ⊑  isMemberOf
+isWorkingUnder ○ isSubAgencyOf  ⊑->  isMemberOf
 ```
 
 Your SWRL is also correct (same meaning):
@@ -619,13 +626,16 @@ Alternative via program: `studiedInProgram some (hasProgramLevel value Master)` 
 
 ---
 
+
+---
+
 ### Exam Q4: Salad / sandwich reasoning errors (PDF pp. 10–12)
 
 **Time / score:** 35 minutes · 15 points
 
 ### Question
 
-		From the ontology below, what **errors or unwanted consequences** could happen if we reason on it? Explain with reasons.
+From the ontology below, what **errors or unwanted consequences** could happen if we reason on it? Explain with reasons.
 
 Ignore misspelling and capital/small letter inconsistency.
 

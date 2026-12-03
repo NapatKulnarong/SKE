@@ -1,0 +1,297 @@
+@prefix : <http://www.semanticweb.org/ke/ex3-sandwich#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# KE 01219366 - Exercise 3 (inferred sandwich instances)
+# Open in Protégé, reasoner = HermiT or Pellet, then check
+# Class hierarchy (inferred) / Individuals.
+#################################################################
+
+<http://www.semanticweb.org/ke/ex3-sandwich> rdf:type owl:Ontology ;
+    rdfs:label "Ex3 Sandwich inferred instances" ;
+    rdfs:comment "Matches After Midterm/Exercises/13 - Exercise 3.md" .
+
+#################################################################
+# Object properties
+#################################################################
+
+:hasCheese rdf:type owl:ObjectProperty ;
+    rdfs:domain :Menu ;
+    rdfs:range :Cheese .
+
+:hasSauce rdf:type owl:ObjectProperty ;
+    rdfs:domain :Menu ;
+    rdfs:range :Sauce .
+
+:hasFilling rdf:type owl:ObjectProperty ;
+    rdfs:domain :Menu ;
+    rdfs:range :Ingredient .
+
+#################################################################
+# Class hierarchy
+#################################################################
+
+:Ingredient rdf:type owl:Class .
+:Cheese rdf:type owl:Class ; rdfs:subClassOf :Ingredient .
+:Meat rdf:type owl:Class ; rdfs:subClassOf :Ingredient .
+:Nut rdf:type owl:Class ; rdfs:subClassOf :Ingredient .
+:Sauce rdf:type owl:Class ; rdfs:subClassOf :Ingredient .
+:Vegetable rdf:type owl:Class ; rdfs:subClassOf :Ingredient .
+
+:Beef rdf:type owl:Class ; rdfs:subClassOf :Meat .
+:Chicken rdf:type owl:Class ; rdfs:subClassOf :Meat .
+:Pork rdf:type owl:Class ; rdfs:subClassOf :Meat .
+:Seafood rdf:type owl:Class ; rdfs:subClassOf :Meat .
+:Fish rdf:type owl:Class ; rdfs:subClassOf :Seafood .
+:Prawn rdf:type owl:Class ; rdfs:subClassOf :Seafood .
+
+:BulbVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+:FlowerVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+:FruitVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+:LeafVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+:RootVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+:StemVegetable rdf:type owl:Class ; rdfs:subClassOf :Vegetable .
+
+:Menu rdf:type owl:Class .
+:Sandwich rdf:type owl:Class ; rdfs:subClassOf :Menu .
+
+#################################################################
+# Disjoints (as on the paper)
+#################################################################
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Meat :Vegetable :Nut :Sauce ) .
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Beef :Chicken :Pork :Seafood ) .
+
+#################################################################
+# Defined sandwich classes (Equivalent To)
+#################################################################
+
+:VeggieSandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+              owl:onClass :LeafVegetable ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ;
+              owl:onClass :Vegetable ]
+        )
+    ] .
+
+:NoBeefSandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Class ;
+              owl:complementOf [
+                  rdf:type owl:Restriction ;
+                  owl:onProperty :hasFilling ;
+                  owl:someValuesFrom :Beef
+              ]
+            ]
+        )
+    ] .
+
+:NormalSandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Restriction ; owl:onProperty :hasCheese ; owl:someValuesFrom :Cheese ]
+            [ rdf:type owl:Restriction ; owl:onProperty :hasFilling ; owl:someValuesFrom :Meat ]
+            [ rdf:type owl:Restriction ; owl:onProperty :hasFilling ; owl:someValuesFrom :Vegetable ]
+            [ rdf:type owl:Restriction ; owl:onProperty :hasSauce ; owl:someValuesFrom :Sauce ]
+        )
+    ] .
+
+:PowerSandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Restriction ; owl:onProperty :hasFilling ; owl:someValuesFrom :Nut ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+              owl:onClass :Beef ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+              owl:onClass :Meat ]
+        )
+    ] .
+
+:ValueSandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Restriction ; owl:onProperty :hasCheese ; owl:someValuesFrom :Cheese ]
+            [ rdf:type owl:Restriction ; owl:onProperty :hasFilling ; owl:someValuesFrom :Vegetable ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+              owl:onClass :Meat ]
+        )
+    ] .
+
+:HealthySandwich rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Sandwich
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+              owl:onClass :Seafood ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+              owl:onClass :Vegetable ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasFilling ;
+              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+              owl:onClass :Pork ]
+        )
+    ] .
+
+#################################################################
+# Ingredient individuals
+#################################################################
+
+:braised_beef rdf:type owl:NamedIndividual , :Beef .
+:roast_beef rdf:type owl:NamedIndividual , :Beef .
+:seared_beef rdf:type owl:NamedIndividual , :Beef .
+
+:fried_chicken rdf:type owl:NamedIndividual , :Chicken .
+:roast_chicken rdf:type owl:NamedIndividual , :Chicken .
+:sousvide_chicken rdf:type owl:NamedIndividual , :Chicken .
+
+:braised_pork rdf:type owl:NamedIndividual , :Pork .
+:grilled_pork rdf:type owl:NamedIndividual , :Pork .
+:roast_pork rdf:type owl:NamedIndividual , :Pork .
+
+:fried_fish rdf:type owl:NamedIndividual , :Fish .
+:seared_fish rdf:type owl:NamedIndividual , :Fish .
+:smoked_salmon rdf:type owl:NamedIndividual , :Fish .
+:steamed_seabass rdf:type owl:NamedIndividual , :Fish .
+
+:grilled_prawn rdf:type owl:NamedIndividual , :Prawn .
+:panseared_prawn rdf:type owl:NamedIndividual , :Prawn .
+
+:almond rdf:type owl:NamedIndividual , :Nut .
+:macadamia rdf:type owl:NamedIndividual , :Nut .
+:walnut rdf:type owl:NamedIndividual , :Nut .
+
+:cheddar rdf:type owl:NamedIndividual , :Cheese .
+:gouda rdf:type owl:NamedIndividual , :Cheese .
+:mozzarella rdf:type owl:NamedIndividual , :Cheese .
+:swiss rdf:type owl:NamedIndividual , :Cheese .
+
+:cheesesauce rdf:type owl:NamedIndividual , :Sauce .
+:mayonnaise rdf:type owl:NamedIndividual , :Sauce .
+:ranch_dressing rdf:type owl:NamedIndividual , :Sauce .
+:salad_cream rdf:type owl:NamedIndividual , :Sauce .
+
+:garlic rdf:type owl:NamedIndividual , :BulbVegetable .
+:leek rdf:type owl:NamedIndividual , :BulbVegetable .
+:onion rdf:type owl:NamedIndividual , :BulbVegetable .
+
+:artichoke rdf:type owl:NamedIndividual , :FlowerVegetable .
+:broccoli rdf:type owl:NamedIndividual , :FlowerVegetable .
+:cauliflower rdf:type owl:NamedIndividual , :FlowerVegetable .
+
+:bellpepper rdf:type owl:NamedIndividual , :FruitVegetable .
+:cucumber rdf:type owl:NamedIndividual , :FruitVegetable .
+:sweetcorn rdf:type owl:NamedIndividual , :FruitVegetable .
+:tomato rdf:type owl:NamedIndividual , :FruitVegetable .
+
+:arugula rdf:type owl:NamedIndividual , :LeafVegetable .
+:butterhead rdf:type owl:NamedIndividual , :LeafVegetable .
+:cabbage rdf:type owl:NamedIndividual , :LeafVegetable .
+:lettuce rdf:type owl:NamedIndividual , :LeafVegetable .
+:spinach rdf:type owl:NamedIndividual , :LeafVegetable .
+
+:beet rdf:type owl:NamedIndividual , :RootVegetable .
+:carrot rdf:type owl:NamedIndividual , :RootVegetable .
+:radish rdf:type owl:NamedIndividual , :RootVegetable .
+:sweet_potato rdf:type owl:NamedIndividual , :RootVegetable .
+:turnip rdf:type owl:NamedIndividual , :RootVegetable .
+
+:asparagus rdf:type owl:NamedIndividual , :StemVegetable .
+:kohlrabi rdf:type owl:NamedIndividual , :StemVegetable .
+
+# Needed so min/exact cardinalities can count distinct fillers (OWL has no UNA)
+[] rdf:type owl:AllDifferent ;
+   owl:distinctMembers (
+      :braised_beef :roast_beef :seared_beef
+      :fried_chicken :roast_chicken :sousvide_chicken
+      :braised_pork :grilled_pork :roast_pork
+      :fried_fish :seared_fish :smoked_salmon :steamed_seabass
+      :grilled_prawn :panseared_prawn
+      :almond :macadamia :walnut
+      :cheddar :gouda :mozzarella :swiss
+      :cheesesauce :mayonnaise :ranch_dressing :salad_cream
+      :garlic :leek :onion
+      :artichoke :broccoli :cauliflower
+      :bellpepper :cucumber :sweetcorn :tomato
+      :arugula :butterhead :cabbage :lettuce :spinach
+      :beet :carrot :radish :sweet_potato :turnip
+      :asparagus :kohlrabi
+   ) .
+
+#################################################################
+# Sandwich individuals + facts
+#################################################################
+
+:buffsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :roast_beef , :macadamia , :seared_beef , :carrot , :sweet_potato , :braised_beef .
+
+:chickandvegsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :butterhead , :cabbage , :tomato , :fried_chicken , :cucumber , :sousvide_chicken .
+
+:lightsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :seared_fish , :arugula , :roast_pork , :cucumber , :tomato , :lettuce .
+
+:lowcalsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :steamed_seabass , :arugula , :smoked_salmon , :lettuce , :onion .
+
+:lunchsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasCheese :cheddar , :mozzarella ;
+    :hasSauce :salad_cream ;
+    :hasFilling :braised_beef , :lettuce .
+
+:meatloversandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :braised_pork , :grilled_pork , :seared_beef , :braised_beef , :almond .
+
+:mcsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :gouda , :macadamia , :braised_pork , :roast_beef , :braised_beef , :cheddar .
+
+:mixmeatsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasCheese :mozzarella ;
+    :hasSauce :ranch_dressing ;
+    :hasFilling :lettuce , :roast_chicken , :grilled_pork , :tomato , :braised_beef .
+
+:mixvegsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :lettuce , :artichoke , :sweet_potato , :spinach , :kohlrabi , :onion , :tomato .
+
+:proteinsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasCheese :gouda ;
+    :hasFilling :roast_chicken , :grilled_pork , :arugula , :lettuce , :sousvide_chicken , :spinach .
+
+:seafoodsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :cucumber , :lettuce , :seared_fish , :panseared_prawn , :spinach , :sweetcorn .
+
+:superbeefsandwich rdf:type owl:NamedIndividual , :Sandwich ;
+    :hasFilling :braised_beef , :walnut , :seared_beef , :roast_beef .

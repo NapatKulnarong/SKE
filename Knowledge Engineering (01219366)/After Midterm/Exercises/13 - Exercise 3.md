@@ -3,6 +3,7 @@
 **Course:** Knowledge Engineering (01219366)  
 **Source:** `After Midterm/References/13-Ex3-โจทย์ inferred instance.pdf`  
 **Type:** paper-based (what does the reasoner classify?)  
+**Protégé file:** [[13-Ex3-Sandwich.ttl]] (open → start HermiT/Pellet → check inferred types)  
 **Solution:** [[Solutions/13 - Exercise 3|Solutions / Ex 3]]
 
 > Given the ontology (hierarchy, disjoints, properties, **defined** sandwich classes, individuals + facts), decide for each sandwich individual which **defined subclasses** it is inferred into (if any). Recall [[../Notes/12.1 - More on designing ontology|L12.1]] defined classes + [[../Notes/12.2 - Ontology Reasoning|OWA]].
@@ -381,6 +382,58 @@ _(Veggie: Veg = 3 < 4 · Normal: no Sauce)_
 > [!abstract] One-liner for the exam
 >
 > `≡` = definition. Classification still needs **proof**. For `not …`, “not written down” is **not** proof under OWA → **don’t answer NoBeef** as inferred.
+
+---
+
+## Why Protégé won’t show `NoBeefSandwich` (math / models)
+
+Classification is **entailment**, not “looks true on the sheet.”
+
+**Definition**
+
+\[
+\texttt{NoBeefSandwich} \equiv \texttt{Sandwich} \sqcap \neg(\exists\,\texttt{hasFilling}.\texttt{Beef})
+\]
+
+So \(x\) is classified as NoBeef only if the KB **entails**:
+
+\[
+\mathcal{K} \models \texttt{Sandwich}(x) \;\land\; \neg\exists y\,(\texttt{hasFilling}(x,y) \land \texttt{Beef}(y))
+\]
+
+**What you actually asserted** (e.g. `mixvegsandwich`)
+
+\[
+\texttt{hasFilling}(x, \texttt{lettuce}),\;
+\texttt{hasFilling}(x, \texttt{tomato}),\; \ldots
+\]
+
+No beef triples. Under **OWA**, that only means:
+
+\[
+\text{“we do not know a beef filler”}
+\quad\not\Rightarrow\quad
+\text{“there is no beef filler”}
+\]
+
+Formally: there still exist models of \(\mathcal{K}\) where some unknown \(y\) is beef and \(\texttt{hasFilling}(x,y)\). In those models the \(\neg\exists\) fails. Entailment requires the formula in **every** model, so:
+
+\[
+\mathcal{K} \not\models \neg\exists y\,(\texttt{hasFilling}(x,y) \land \texttt{Beef}(y))
+\]
+
+Hence HermiT/Pellet will **not** put \(x\) in NoBeef.
+
+**When math would force it**
+
+You need axioms that kill every model with a beef filler, e.g.:
+
+- negative: \(\neg\texttt{hasFilling}(x,b)\) for all beef \(b\), or
+- closure: \(\texttt{hasFilling}(x) \sqsubseteq \{v_1,\ldots,v_n\}\) with no beef in that set
+
+Then every model satisfies \(\neg\exists\ldots\texttt{Beef}\), so entailment holds and NoBeef appears.
+
+**One line:** missing evidence ≠ proof of \(\neg\exists\); OWL only classifies what is true in **all** models.
 
 Drink
 
