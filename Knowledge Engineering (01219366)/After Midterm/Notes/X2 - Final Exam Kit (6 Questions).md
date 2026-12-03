@@ -49,31 +49,59 @@
 
 ### 1.2 Development steps (deck `4-3`)
 
-| Step | Do |
-| --- | --- |
-| 1 Domain & scope | Domain, use, **competency questions**, who maintains. Avoid referring to instances in CQs. |
-| 2 Reuse | Existing ontologies when useful |
-| 3 Enumerate terms | Don’t yet force class vs property |
-| 4 Classes / hierarchy | Bottom-up / top-down / middle-out — none inherently best. Check **is-a**. |
-| 5 Properties | Attach at the **most general** class that can have them (intertwined with 4) |
-| 6 Facets | Value type, cardinality, domain/range — not overly general |
-| 7 Instances | Create individuals; fill properties |
+| Step                  | Do                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| 1 Domain & scope      | Domain, use, **competency questions**, who maintains. Avoid referring to instances in CQs. |
+| 2 Reuse               | Existing ontologies when useful                                                            |
+| 3 Enumerate terms     | Don’t yet force class vs property                                                          |
+| 4 Classes / hierarchy | Bottom-up / top-down / middle-out — none inherently best. Check **is-a**.                  |
+| 5 Properties          | Attach at the **most general** class that can have them (intertwined with 4)               |
+| 6 Facets              | Value type, cardinality, domain/range — not overly general                                 |
+| 7 Instances           | Create individuals; fill properties                                                        |
 
 > “There is no one correct way to model a domain.” Best solution depends on the **application** and anticipated extensions. Concepts ≈ nouns / verbs in the domain.
 
 ### 1.3 Design patterns you must be able to apply
 
-| Pattern | Idea | Where used |
-| --- | --- | --- |
-| **n-ary relation** | OWL is binary → reify as a situation class + properties for each argument | Award `AwardReceipt`; RecipeItem; ShiftAssignment (Ex4); PlaySituation (ODP) |
-| **Value partition** | Exhaustive options as disjoint subclasses + **covering** axiom | Spiciness Mild/Medium/Hot ([[12.1 - More on designing ontology\|N12.1]]) |
-| **Multiple cuts** | Different facets are **not** one tree | Ex4 Restaurant: service type × ethnic × size; Male/Student trap |
-| **Content CP reuse** | Match intent → import / specialize / generalize / compose | Information Realization, TimeIndexedPersonRole |
+| Pattern              | Idea                                                                                                              | Where used                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **n-ary relation**   | One spreadsheet row with 3+ cells cannot be one OWL property → turn the **row** into an individual of a hub class | `RecipeItem`, `AwardReceipt`, `ShiftAssignment`, `PlaySituation`         |
+| **Value partition**  | Exhaustive options as disjoint subclasses + **covering** axiom                                                    | Spiciness Mild/Medium/Hot ([[12.1 - More on designing ontology\|N12.1]]) |
+| **Multiple cuts**    | Different facets are **not** one tree                                                                             | Ex4 Restaurant: service type × ethnic × size; Male/Student trap          |
+| **Content CP reuse** | Match intent → import / specialize / generalize / compose                                                         | Information Realization, TimeIndexedPersonRole                           |
 
 ![[X2/multiple_cuts_not_one_tree.svg|860]]
 
+**What n-ary looks like in the ontology (Recipe / Ex1)**
 
-**n-ary RecipeItem (Ex1 fix):** `RecipeItem` under `Thing` with `itemOfRecipe`, `itemProduct`, `hasQuantity exactly 1`; optional inverse `hasRecipeItem`. Do **not** put `RecipeItem ⊑ Recipe`.
+Wanted fact: “pad Thai needs **noodles 200g** and **egg ×2**” — three pieces per line (recipe, product, amount).
+
+| You create | Name / shape |
+| --- | --- |
+| Class | `RecipeItem` under `owl:Thing` (**not** under `Recipe`) |
+| Object props | `itemOfRecipe`: RecipeItem → Recipe · `itemProduct`: RecipeItem → Product |
+| Data prop | `hasQuantity`: RecipeItem → float (`exactly 1`) |
+| Optional inverse | `hasRecipeItem`: Recipe → RecipeItem |
+
+```text
+padThai : Recipe
+noodles : Product
+egg     : Product
+
+line1 : RecipeItem
+  itemOfRecipe  padThai
+  itemProduct   noodles
+  hasQuantity   200.0
+
+line2 : RecipeItem
+  itemOfRecipe  padThai
+  itemProduct   egg
+  hasQuantity   2.0
+```
+
+Broken alternative: one `Recipe --hasQuantity--> float` — you only get **one** number for the whole recipe, not per product.
+
+Same pattern elsewhere: each award table row → one `AwardReceipt` individual with properties to person / award / work; ODP `PlaySituation` = same idea for “who played what role in which band on which album when”.
 
 ![[X2/nary_recipe_item.svg|820]]
 
@@ -143,15 +171,15 @@ Three surfaces the exam groups together:
 
 *(Full defs: Before Midterm Practical Guide; used again in debugging.)*
 
-| Characteristic | Meaning | Example |
-| --- | --- | --- |
-| **Functional** | ≤ 1 filler per subject | `hasBirthMother`, Ex2 `hasTaste` |
-| **Inverse functional** | ≤ 1 subject per object | inverse of a functional property |
-| **Transitive** | P(a,b)∧P(b,c)⇒P(a,c); **not** also functional | `hasAncestor` |
-| **Symmetric** | P(a,b)⇒P(b,a) | `hasSibling` |
-| **Asymmetric** | P(a,b)⇒¬P(b,a) | `hasChild` |
-| **Reflexive** | related to self | `knows` |
-| **Irreflexive** | not related to self | mother-of-oneself forbidden |
+| Characteristic         | Meaning                                       | Example                          |
+| ---------------------- | --------------------------------------------- | -------------------------------- |
+| **Functional**         | ≤ 1 filler per subject                        | `hasBirthMother`, Ex2 `hasTaste` |
+| **Inverse functional** | ≤ 1 subject per object                        | inverse of a functional property |
+| **Transitive**         | P(a,b)∧P(b,c)⇒P(a,c); **not** also functional | `hasAncestor`                    |
+| **Symmetric**          | P(a,b)⇒P(b,a)                                 | `hasSibling`                     |
+| **Asymmetric**         | P(a,b)⇒¬P(b,a)                                | `hasChild`                       |
+| **Reflexive**          | related to self                               | `knows`                          |
+| **Irreflexive**        | not related to self                           | mother-of-oneself forbidden      |
 
 Also: **inverse** properties; **domain/range** are **axioms for reasoning**, not database constraints (misuse → unexpected classification / inconsistency if disjoint).
 
@@ -286,7 +314,7 @@ Prof: **understand** — you don’t have to write SHACL on the exam.
 Data graph + Shapes graph → SHACL validator → Validation report
 ```
 
-- SHACL = W3C language for **constraints** on RDF.  
+- SHACL = W3C language for **constraints** on RDF.
 - Validation is a **process**, not a data-cleaning operation — graphs stay unchanged.  
 - OWL/reasoner: what **follows** / is **consistent**. SHACL: does data **conform** to shapes?
 

@@ -138,7 +138,7 @@ Less common (know the names; look up syntax when needed):
 
 ## 2.5 Severity and messages
 
-![[14/shacl_severity_and_messages.png|518]]
+![[14/shacl_severity_and_messages.png|588]]
 
 | Property | Use |
 | --- | --- |

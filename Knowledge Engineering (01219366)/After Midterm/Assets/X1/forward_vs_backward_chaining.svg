@@ -1,0 +1,45 @@
+<svg width="100%" viewBox="0 0 820 250" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Forward vs backward chaining</title>
+<desc>FC starts from facts and adds conclusions; BC starts from the query and reduces to subgoals.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect x="14" y="14" width="386" height="186" rx="12" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="186" rx="3" fill="rgb(45,85,140)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(28,62,105)">Forward (FC)</text>
+<text x="34" y="58" font-size="12" fill="rgb(45,85,140)">data-driven</text>
+
+<rect x="50" y="72" width="100" height="36" rx="8" fill="rgb(252,252,251)" stroke="rgb(45,85,140)" stroke-width="0.6"/>
+<text x="100" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(28,62,105)">Facts A, B</text>
+
+<line x1="100" y1="108" x2="100" y2="128" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="118" y="124" font-size="10" font-style="italic" fill="rgb(80,80,80)">fire</text>
+
+<rect x="40" y="130" width="200" height="50" rx="8" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="140" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(8,80,65)">add L, then M, P, Q</text>
+<text x="140" y="168" text-anchor="middle" font-size="11" fill="rgb(8,80,65)">A and B -&gt; L -&gt; ... -&gt; Q</text>
+
+<text x="260" y="100" font-size="11" fill="rgb(80,80,80)">cook what you have</text>
+<text x="260" y="118" font-size="11" fill="rgb(80,80,80)">(may make extras)</text>
+
+<rect x="420" y="14" width="386" height="186" rx="12" fill="rgb(238,237,254)" stroke="rgb(83,74,183)" stroke-width="0.75"/>
+<rect x="420" y="14" width="6" height="186" rx="3" fill="rgb(83,74,183)"/>
+<text x="440" y="40" font-size="15" font-weight="700" fill="rgb(60,52,137)">Backward (BC)</text>
+<text x="440" y="58" font-size="12" fill="rgb(83,74,183)">goal-directed</text>
+
+<rect x="560" y="72" width="100" height="36" rx="8" fill="rgb(253,245,231)" stroke="rgb(176,120,24)" stroke-width="0.6"/>
+<text x="610" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="rgb(120,78,10)">Query Q?</text>
+
+<line x1="610" y1="108" x2="610" y2="128" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="628" y="124" font-size="10" font-style="italic" fill="rgb(80,80,80)">reduce</text>
+
+<rect x="510" y="130" width="220" height="50" rx="8" fill="rgb(252,252,251)" stroke="rgb(83,74,183)" stroke-width="0.6"/>
+<text x="620" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(60,52,137)">subgoals ... down to facts</text>
+<text x="620" y="168" text-anchor="middle" font-size="11" fill="rgb(83,74,183)">shop only what Q needs</text>
+
+<rect x="14" y="214" width="792" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="410" y="233" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">FC from facts; BC from the question</text>
+</svg>

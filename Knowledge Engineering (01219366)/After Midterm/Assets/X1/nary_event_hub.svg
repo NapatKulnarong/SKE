@@ -1,0 +1,55 @@
+<svg width="100%" viewBox="0 0 820 270" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>N-ary event hub reification</title>
+<desc>Loose binary facts do not bind roles; a hub individual ties one property per argument.</desc>
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="rgb(130,130,130)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect x="14" y="14" width="380" height="206" rx="12" fill="rgb(250,236,231)" stroke="rgb(153,60,29)" stroke-width="0.75"/>
+<rect x="14" y="14" width="6" height="206" rx="3" fill="rgb(153,60,29)"/>
+<text x="34" y="40" font-size="15" font-weight="700" fill="rgb(133,50,22)">LEFT: loose binaries</text>
+
+<rect x="50" y="58" width="70" height="32" rx="6" fill="rgb(252,252,251)" stroke="rgb(153,60,29)" stroke-width="0.6"/>
+<text x="85" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(133,50,22)">Tom</text>
+<line x1="122" y1="74" x2="180" y2="74" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="151" y="64" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(80,80,80)">presidentOf</text>
+<rect x="182" y="58" width="70" height="32" rx="6" fill="rgb(252,252,251)" stroke="rgb(153,60,29)" stroke-width="0.6"/>
+<text x="217" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(133,50,22)">JJ</text>
+
+<rect x="50" y="110" width="70" height="32" rx="6" fill="rgb(252,252,251)" stroke="rgb(153,60,29)" stroke-width="0.6"/>
+<text x="85" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(133,50,22)">Tom</text>
+<line x1="122" y1="126" x2="180" y2="126" stroke="rgb(130,130,130)" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+<text x="151" y="116" text-anchor="middle" font-size="10" font-style="italic" fill="rgb(80,80,80)">at</text>
+<rect x="182" y="110" width="90" height="32" rx="6" fill="rgb(252,252,251)" stroke="rgb(153,60,29)" stroke-width="0.6"/>
+<text x="227" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="rgb(133,50,22)">branch</text>
+
+<text x="34" y="172" font-size="12" fill="rgb(133,50,22)">Roles not bound to one event</text>
+<text x="34" y="192" font-size="11" fill="rgb(80,80,80)">which presidency? which branch?</text>
+
+<rect x="414" y="14" width="392" height="206" rx="12" fill="rgb(226,245,238)" stroke="rgb(15,110,86)" stroke-width="0.75"/>
+<rect x="414" y="14" width="6" height="206" rx="3" fill="rgb(15,110,86)"/>
+<text x="434" y="40" font-size="15" font-weight="700" fill="rgb(8,80,65)">RIGHT: hub individual</text>
+
+<rect x="540" y="56" width="120" height="40" rx="8" fill="rgb(235,241,250)" stroke="rgb(45,85,140)" stroke-width="0.8"/>
+<text x="600" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="rgb(28,62,105)">play1 / w</text>
+<text x="600" y="90" text-anchor="middle" font-size="10" fill="rgb(45,85,140)">PlaySituation hub</text>
+
+<line x1="540" y1="76" x2="470" y2="130" stroke="rgb(130,130,130)" stroke-width="1.3" marker-end="url(#arrowhead)"/>
+<line x1="600" y1="96" x2="600" y2="130" stroke="rgb(130,130,130)" stroke-width="1.3" marker-end="url(#arrowhead)"/>
+<line x1="660" y1="76" x2="730" y2="130" stroke="rgb(130,130,130)" stroke-width="1.3" marker-end="url(#arrowhead)"/>
+
+<rect x="434" y="134" width="72" height="28" rx="6" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="470" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="rgb(8,80,65)">Chad</text>
+<rect x="560" y="134" width="80" height="28" rx="6" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="600" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="rgb(8,80,65)">Drums</text>
+<rect x="690" y="134" width="90" height="28" rx="6" fill="rgb(252,252,251)" stroke="rgb(15,110,86)" stroke-width="0.6"/>
+<text x="735" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="rgb(8,80,65)">RHCP</text>
+
+<text x="434" y="186" font-size="12" fill="rgb(8,80,65)">One property per argument on the hub</text>
+<text x="434" y="204" font-size="11" fill="rgb(80,80,80)">same pattern: RecipeItem / AwardReceipt</text>
+
+<rect x="14" y="234" width="792" height="28" rx="8" fill="rgb(244,244,244)"/>
+<text x="410" y="253" text-anchor="middle" font-size="12" font-style="italic" fill="rgb(80,80,80)">Reify the row as a situation / RecipeItem hub</text>
+</svg>

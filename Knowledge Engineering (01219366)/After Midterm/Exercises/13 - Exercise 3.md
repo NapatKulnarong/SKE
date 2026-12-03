@@ -15,6 +15,40 @@
 
 ![[13/ex3_defined_classes.png]]
 
+> [!important] **`⊑` vs `≡`** — and what it is *not*
+>
+> Common mix-up: “`⊑` = exactly those fillers / no extras; `≡` = can have more.”  
+> **Wrong.** How many fillers you may have is decided by **`some` / `min` / `max` / `exactly` / `only`**, not by `⊑` vs `≡`.
+>
+> | Restriction | “Can I have more?” |
+> | --- | --- |
+> | `min 2 Beef` or `some Beef` | Yes — 3 beef still OK |
+> | `exactly 2 Beef` or `max 2 Beef` | No — more beef breaks it |
+> | `only Vegetable` | No non-veg fillers (closure / universal) |
+>
+> Same numbers work the same under `⊑` **or** `≡`. The difference is only **classification direction**:
+>
+> | | **SubClass Of (`⊑`)** | **Equivalent To (`≡`)** |
+> | --- | --- | --- |
+> | Says | Members of the class **must** match the condition (necessary) | Match the condition **⇔** you are in the class (necessary + sufficient) |
+> | Extra fillers? | Allowed unless the axiom uses `max` / `exactly` / `only` | Same |
+> | Matching individual auto-typed? | **No** | **Yes** |
+>
+> ```text
+> PowerSandwich ⊑ Sandwich and (hasFilling min 1 Beef) and …
+>   → if typed PowerSandwich, must have ≥1 beef (can have 3)
+>   → having ≥1 beef does NOT make you PowerSandwich
+>
+> PowerSandwich ≡ Sandwich and (hasFilling min 1 Beef) and …
+>   → having ≥1 beef (+ other conjuncts) DOES make you PowerSandwich
+>   → still can have 3 beef, because it said min 1, not exactly 1
+> ```
+>
+> This exercise’s six types are **`≡`**, so matching individuals get those types.  
+> **Exam:** “inferred into …?” → need **`≡`**. “Can it have more fillers?” → read **`min`/`max`/`exactly`/`only`**, not `⊑`/`≡`.
+>
+> (OWA is separate: `not (hasFilling some Beef)` still needs proof — see NoBeef tip below.)
+
 ---
 
 ## Individual facts
@@ -347,3 +381,28 @@ _(Veggie: Veg = 3 < 4 · Normal: no Sauce)_
 > [!abstract] One-liner for the exam
 >
 > `≡` = definition. Classification still needs **proof**. For `not …`, “not written down” is **not** proof under OWA → **don’t answer NoBeef** as inferred.
+
+
+Drink
+- Tea
+- Coffee
+- Milk
+- ExpensiveDrink equi any drinks hasPrice > 100 baht
+
+### Individuals (instances)
+
+| Individual  | Asserted type | Facts          |
+| ----------- | ------------- | -------------- |
+| `latte1`    | `Coffee`      | `hasPrice 180` |
+| `espresso1` | `Coffee`      | `hasPrice 65`  |
+| `matcha1`   | `Tea`         | `hasPrice 160` |
+
+A. ExpensiveDrink ⊑ Drink and (hasPrice some xsd:float[> 150]) (manual)
+
+
+
+
+B. ExpensiveDrink ≡ Drink and (hasPrice some xsd:float[> 150]) (auto-add)
+- latte1
+- matcha1
+
