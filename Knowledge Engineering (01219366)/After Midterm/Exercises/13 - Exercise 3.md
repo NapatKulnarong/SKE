@@ -15,24 +15,24 @@
 
 ![[13/ex3_defined_classes.png]]
 
-> [!important] **`⊑` vs `≡`** — and what it is *not*
+> [!important] **`⊑` vs `≡`** — and what it is _not_
 >
 > Common mix-up: “`⊑` = exactly those fillers / no extras; `≡` = can have more.”  
 > **Wrong.** How many fillers you may have is decided by **`some` / `min` / `max` / `exactly` / `only`**, not by `⊑` vs `≡`.
 >
-> | Restriction | “Can I have more?” |
-> | --- | --- |
-> | `min 2 Beef` or `some Beef` | Yes — 3 beef still OK |
-> | `exactly 2 Beef` or `max 2 Beef` | No — more beef breaks it |
-> | `only Vegetable` | No non-veg fillers (closure / universal) |
+> | Restriction                      | “Can I have more?”                       |
+> | -------------------------------- | ---------------------------------------- |
+> | `min 2 Beef` or `some Beef`      | Yes — 3 beef still OK                    |
+> | `exactly 2 Beef` or `max 2 Beef` | No — more beef breaks it                 |
+> | `only Vegetable`                 | No non-veg fillers (closure / universal) |
 >
 > Same numbers work the same under `⊑` **or** `≡`. The difference is only **classification direction**:
 >
-> | | **SubClass Of (`⊑`)** | **Equivalent To (`≡`)** |
-> | --- | --- | --- |
-> | Says | Members of the class **must** match the condition (necessary) | Match the condition **⇔** you are in the class (necessary + sufficient) |
-> | Extra fillers? | Allowed unless the axiom uses `max` / `exactly` / `only` | Same |
-> | Matching individual auto-typed? | **No** | **Yes** |
+> |                                 | **SubClass Of (`⊑`)**                                         | **Equivalent To (`≡`)**                                                 |
+> | ------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+> | Says                            | Members of the class **must** match the condition (necessary) | Match the condition **⇔** you are in the class (necessary + sufficient) |
+> | Extra fillers?                  | Allowed unless the axiom uses `max` / `exactly` / `only`      | Same                                                                    |
+> | Matching individual auto-typed? | **No**                                                        | **Yes**                                                                 |
 >
 > ```text
 > PowerSandwich ⊑ Sandwich and (hasFilling min 1 Beef) and …
@@ -382,8 +382,8 @@ _(Veggie: Veg = 3 < 4 · Normal: no Sauce)_
 >
 > `≡` = definition. Classification still needs **proof**. For `not …`, “not written down” is **not** proof under OWA → **don’t answer NoBeef** as inferred.
 
-
 Drink
+
 - Tea
 - Coffee
 - Milk
@@ -399,10 +399,7 @@ Drink
 
 A. ExpensiveDrink ⊑ Drink and (hasPrice some xsd:float[> 150]) (manual)
 
-
-
-
 B. ExpensiveDrink ≡ Drink and (hasPrice some xsd:float[> 150]) (auto-add)
+
 - latte1
 - matcha1
-
